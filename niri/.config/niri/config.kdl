@@ -154,6 +154,7 @@ window-rule {
     match app-id=r#"^org\.gnome\.Calculator$"#
     match app-id=r#"^blueman-manager$"#
     match app-id=r#"^xdg-desktop-portal$"#
+    match app-id=r#"com.system76.CosmicFilesDialog"#
     // match app-id=r#"^org\.gnome\.Nautilus$"#
     open-floating true
 }
@@ -210,8 +211,8 @@ binds {
     spawn-sh "~/.local/bin/bookmarks.sh";
   }
 
-  Mod+E hotkey-overlay-title="Nautilus" {
-    spawn "nautilus";
+  Mod+E hotkey-overlay-title="Cosmic Files" {
+    spawn "cosmic-files";
   }
 
   Mod+Shift+C hotkey-overlay-title="Claude code" {
