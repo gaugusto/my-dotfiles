@@ -75,6 +75,11 @@ layer-rule {
     match namespace="^rofi$"
     place-within-backdrop true
 }
+// Noctalia: papel de parede fixo atrás das áreas de trabalho
+layer-rule {
+    match namespace="^noctalia-wallpaper"
+    place-within-backdrop true
+}
 overview {
     workspace-shadow {
         off
@@ -154,7 +159,7 @@ window-rule {
     match app-id=r#"^org\.gnome\.Calculator$"#
     match app-id=r#"^blueman-manager$"#
     match app-id=r#"^xdg-desktop-portal$"#
-    match app-id=r#"com.system76.CosmicFilesDialog"#
+    match app-id=r#"^dev\.duxlabs\.files\.chooser$"#
     // match app-id=r#"^org\.gnome\.Nautilus$"#
     open-floating true
 }
@@ -164,6 +169,14 @@ window-rule {
     open-floating true
     default-column-width { fixed 1200; }
     default-window-height { fixed 800; }
+}
+
+// Noctalia: janela de configurações
+window-rule {
+    match app-id="^dev\\.noctalia\\.Noctalia$"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
 }
 
 window-rule {
@@ -207,25 +220,36 @@ recent-windows {
 }
 
 binds {
+  // Noctalia (iniciado pelo noctalia.service do systemd do usuário)
+  Mod+Space hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+  Mod+N hotkey-overlay-title="Central de controle" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+  Mod+Escape hotkey-overlay-title="Menu de energia" { spawn "noctalia" "msg" "panel-toggle" "session"; }
+  Mod+Alt+L repeat=false hotkey-overlay-title="Bloquear a tela" { spawn "noctalia" "msg" "session" "lock"; }
+  Mod+Comma hotkey-overlay-title="Configurações do Noctalia" { spawn "noctalia" "msg" "settings-toggle"; }
+  XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+  XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+  Mod+F12 allow-when-locked=true hotkey-overlay-title="Aumentar o brilho" { spawn "noctalia" "msg" "brightness-up"; }
+  Mod+F11 allow-when-locked=true hotkey-overlay-title="Diminuir o brilho" { spawn "noctalia" "msg" "brightness-down"; }
+
   Mod+B hotkey-overlay-title="Open the bookmarks menu" {
     spawn-sh "~/.local/bin/bookmarks.sh";
   }
 
-  Mod+E hotkey-overlay-title="Cosmic Files" {
-    spawn "cosmic-files";
+  Mod+E hotkey-overlay-title="Arquivos (Nautilus)" {
+    spawn "nautilus" "--new-window";
   }
 
   Mod+Shift+C hotkey-overlay-title="Claude code" {
     spawn-sh "alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'";
   }
 
-  Mod+Alt+H hotkey-overlay-title="Hide bar" {
-    spawn "dms" "ipc" "call" "bar" "toggle" "index" "0";
-  }
+// [DMS]   Mod+Alt+H hotkey-overlay-title="Hide bar" {
+// [DMS]     spawn "dms" "ipc" "call" "bar" "toggle" "index" "0";
+// [DMS]   }
  
-  Mod+Alt+O hotkey-overlay-title="Show overview (calendar)" {
-    spawn "dms" "ipc" "call" "dash" "toggle" "overview";
-  }
+// [DMS]   Mod+Alt+O hotkey-overlay-title="Show overview (calendar)" {
+// [DMS]     spawn "dms" "ipc" "call" "dash" "toggle" "overview";
+// [DMS]   }
 
   Mod+Alt+D hotkey-overlay-title="Open D-Menu" {
     spawn-sh "~/.local/bin/dmenus";
@@ -243,31 +267,39 @@ binds {
     spawn-sh ".local/bin/pass.sh";
   }
 
-  Mod+Alt+C hotkey-overlay-title="Clear cliphist" {
-    spawn "dms" "cl" "clear" ;
-  }
+// [DMS]   Mod+Alt+C hotkey-overlay-title="Clear cliphist" {
+// [DMS]     spawn "dms" "cl" "clear" ;
+// [DMS]   }
 
-  Mod+Ctrl+Shift+C hotkey-overlay-title="Control Center" {
-    spawn "dms" "ipc" "call" "control-center" "toggle";
-  }
+// [DMS]   Mod+Ctrl+Shift+C hotkey-overlay-title="Control Center" {
+// [DMS]     spawn "dms" "ipc" "call" "control-center" "toggle";
+// [DMS]   }
 
-  Mod+Ctrl+P hotkey-overlay-title="Color Picker" {
-    spawn "dms" "color" "pick" "-a";
-  }
+// [DMS]   Mod+Ctrl+P hotkey-overlay-title="Color Picker" {
+// [DMS]     spawn "dms" "color" "pick" "-a";
+// [DMS]   }
 
-  Mod+Shift+Ctrl+Slash hotkey-overlay-title="Keybinds" {
-    spawn "dms" "ipc" "call" "keybinds" "toggle" "niri";
-  }
+// [DMS]   Mod+Shift+Ctrl+Slash hotkey-overlay-title="Keybinds" {
+// [DMS]     spawn "dms" "ipc" "call" "keybinds" "toggle" "niri";
+// [DMS]   }
 }
 
-// Include dms files
-include optional=true "dms/colors.kdl"
-include optional=true "dms/layout.kdl"
-include optional=true "dms/alttab.kdl"
-include optional=true "dms/binds.kdl"
-include optional=true "dms/outputs.kdl"
-include optional=true "dms/cursor.kdl"
-include "dms/windowrules.kdl"
+// Dux Shell (DMS) desativado: includes comentados. O que era do niri foi
+// copiado para aparencia.kdl, cores.kdl, binds.kdl, outputs.kdl e cursor.kdl.
+// include optional=true "dms/colors.kdl"
+// include optional=true "dms/layout.kdl"
+// include optional=true "dms/alttab.kdl"
+// include optional=true "dms/binds.kdl"
+// include optional=true "dms/outputs.kdl"
+// include optional=true "dms/cursor.kdl"
+// include "dms/windowrules.kdl"
+include "aparencia.kdl"
+include "cores.kdl"
+include "binds.kdl"
+include "outputs.kdl"
+include "cursor.kdl"
 
 // Atalhos privados (fora do git)
 include optional=true "binds-private.kdl"
+
+include "noctalia.kdl"

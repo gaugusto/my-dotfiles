@@ -1,6 +1,13 @@
-# dms-niri
+# my-dotfiles
 
-Dotfiles do meu desktop Arch Linux com o compositor Wayland [niri](https://github.com/YaLTeR/niri) e o [DankMaterialShell (DMS)](https://github.com/AvengeMedia/DankMaterialShell) como barra, launcher, notificações e central de controle.
+Dotfiles do meu desktop Arch Linux, com configurações para dois compositores Wayland e dois shells (barra, launcher, notificações e central de controle):
+
+| | Em uso | Alternativa |
+|---|---|---|
+| **Compositor** | [Umbriel](https://docs.noctalia.dev/umbriel/) | [niri](https://github.com/YaLTeR/niri) |
+| **Shell** | [Noctalia](https://noctalia.dev) | [DankMaterialShell (DMS)](https://github.com/AvengeMedia/DankMaterialShell) |
+
+A Noctalia funciona nos dois compositores. O DMS está desativado na configuração atual do niri, mas os arquivos dele continuam aqui.
 
 Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/): o conteúdo dela espelha a `$HOME`. Por exemplo, `niri/.config/niri/config.kdl` vira `~/.config/niri/config.kdl`.
 
@@ -8,19 +15,23 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 
 | Pacote | Destino | O que é |
 |---|---|---|
+| `umbriel` | `~/.config/umbriel` | Configuração do Umbriel (monitores, atalhos, regras de janela, animações) |
 | `niri` | `~/.config/niri` | Configuração do niri (atalhos, regras de janela, animações) |
-| `dms` | `~/.config/dms` | Configurações e temas do DankMaterialShell (Catppuccin, Tokyo Night) |
+| `noctalia` | `~/.local/state/noctalia/settings.toml` | Configurações da Noctalia. Instalar com `--no-folding` |
+| `dms` | `~/.config/dms` | Configurações e temas do DankMaterialShell (Tokyo Night) |
 | `zsh` | `~/.zshenv`, `~/.config/zsh` | Zsh com plugins, prompt Starship, aliases, integração com fzf |
 | `nvim` | `~/.config/nvim` | Neovim com `vim.pack` nativo, Telescope, Lualine, LSP (lua_ls, pyright) |
 | `vim` | `~/.config/vim` | Configuração mínima do Vim |
-| `alacritty` | `~/.config/alacritty` | Terminal, com tema gerado pelo DMS |
-| `rofi` | `~/.config/rofi`, `~/.local/share/rofi` | Rofi com tema Tokyo Night (usado pelos scripts) |
+| `alacritty` | `~/.config/alacritty` | Terminal, com tema gerado pela Noctalia |
+| `rofi` | `~/.config/rofi`, `~/.local/share/rofi` | Rofi com tema Tokyo Night |
 | `scripts` | `~/.local/bin` | Scripts utilitários (ver abaixo) |
 | `bookmarks` | `~/.local/share/bookmarks` | Lista de favoritos usada pelo `bookmarks.sh` |
 | `backgrounds` | `~/.config/backgrounds` | Papéis de parede |
 | `mpv` | `~/.config/mpv` | Player de vídeo |
 | `git` | `~/.gitconfig` | Usuário, aliases (`st`, `lg`, …), `pull.rebase = true` |
 | `chromium` | `~/.config/chromium-flags.conf` | Flags Wayland e de aceleração de vídeo |
+| `brave-origin` | `~/.config/brave-origin-flags.conf` | Flags de aceleração de vídeo do Brave Origin |
+| `herdr`, `herdr-app` | `~/.config/herdr`, `~/.config/herdr-app` | Configuração, atalhos, temas e layouts do herdr |
 | `fontconfig` | `~/.config/fontconfig` | Fontes padrão |
 | `gamemode` | `~/.config/gamemode.ini` | Feral GameMode |
 | `systemd` | `~/.config/systemd/user` | Unidades de usuário: lembrete de beber água (`notify-send` às :00 e :30, só com sessão gráfica). Instalar com `--no-folding` |
@@ -33,17 +44,17 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 
 Arch Linux (ou derivado) com `sudo`, e os seguintes itens instalados:
 
-- `niri`
-- DankMaterialShell (siga a documentação oficial do projeto)
+- `umbriel` e/ou `niri`
+- `noctalia` (ou o DankMaterialShell, seguindo a documentação oficial do projeto)
 - `stow`, `git`, `zsh`, `neovim` (0.12 ou mais recente, por causa do `vim.pack`), `alacritty`, `rofi`, `starship`
 
 ### 2. Clonar o repositório
 
-Clone na `$HOME`. Os links criados pelo Stow são relativos e apontam para `~/dms-niri`.
+Clone na `$HOME`. Os links criados pelo Stow são relativos e apontam para `~/my-dotfiles`.
 
 ```sh
-git clone git@github.com:gaugusto/dms-niri.git ~/dms-niri
-cd ~/dms-niri
+git clone git@github.com:gaugusto/my-dotfiles.git ~/my-dotfiles
+cd ~/my-dotfiles
 ```
 
 ### 3. Scripts de bootstrap
@@ -61,13 +72,15 @@ Para adicionar ou remover pacotes do bootstrap, edite o array `PACKAGES` em `02_
 ### 4. Criar os links com o Stow
 
 ```sh
-cd ~/dms-niri
-stow niri dms zsh nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium fontconfig gamemode
-stow --no-folding systemd
+cd ~/my-dotfiles
+stow umbriel niri dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app
+stow --no-folding systemd noctalia
 systemctl --user daemon-reload
 ```
 
 O pacote `systemd` já traz o link em `graphical-session.target.wants/`, então o timer fica habilitado só com o Stow. Use `--no-folding` para que outras unidades habilitadas na máquina não sejam gravadas dentro do repositório. Não use `systemctl --user disable`/`reenable` nessas unidades: o systemd apaga os links do Stow. Para desligar o lembrete, use `systemctl --user stop lembrete-agua.timer` (até o próximo login) ou `stow -D systemd` (de vez).
+
+O pacote `noctalia` também precisa de `--no-folding`: a pasta `~/.local/state/noctalia` guarda o histórico da área de transferência e das notificações, que não pode ir para o repositório. Só o `settings.toml` é versionado.
 
 Se já existirem arquivos no destino, o Stow vai abortar. Faça backup e remova os arquivos antes, ou use `stow --adopt <pacote>` (isso move os arquivos existentes para dentro do repositório; confira com `git diff` depois).
 
@@ -79,49 +92,81 @@ sudo stow -t / boot
 
 Para desfazer um pacote: `stow -D <pacote>`.
 
-### 5. Shell padrão
+### 5. Iniciar a Noctalia com a sessão
+
+A Noctalia sobe por uma unidade de usuário do systemd, que não está neste repositório. O pacote traz um modelo com as linhas `WantedBy` comentadas; ative as do niri e do Umbriel:
+
+```sh
+mkdir -p ~/.config/systemd/user
+sed -E 's/^# (WantedBy=(niri\.service|umbriel-session\.target))$/\1/' \
+  /usr/share/noctalia/assets/noctalia.service > ~/.config/systemd/user/noctalia.service
+systemctl --user daemon-reload
+systemctl --user enable noctalia.service
+```
+
+### 6. Shell padrão
 
 ```sh
 chsh -s /usr/bin/zsh
 ```
 
-O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
+O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Umbriel ao fazer login no tty1; para usar o niri, troque `start-umbriel` por `niri-session -l`. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
 
-### 6. Neovim
+### 7. Neovim
 
 Abra o `nvim` uma vez. O `vim.pack` baixa os plugins sozinho.
 
 ## Configuração
 
-### niri e DMS
-
-- **Edite só o `niri/.config/niri/config.kdl`.** No final dele há `include`s que carregam os arquivos de `niri/.config/niri/dms/`.
-- Os arquivos em `niri/.config/niri/dms/*.kdl` são **gerados pelo DMS**: as alterações feitas pela interface do DMS (atalhos, monitores, cores, cursor, layout) são gravadas ali e qualquer edição manual será sobrescrita.
-- `dms/.config/dms/settings.json` também é escrito pelo próprio DMS, então é normal aparecerem diffs depois de mexer nas configurações pela interface.
-- O niri recarrega a configuração automaticamente ao salvar. Para validar antes: `niri validate`.
-- O DMS pode ser controlado via linha de comando, por exemplo `dms ipc call bar toggle index 0`.
-
 Como os links do Stow apontam para o repositório, qualquer alteração em `~/.config/...` já altera os arquivos versionados. Basta fazer commit.
 
-### Atalhos personalizados (em `config.kdl`)
+### Umbriel
+
+- O arquivo principal é o `config.toml`, que inclui `cores.toml`, `binds.toml` e, se existirem, `binds-private.toml` e `noctalia.toml`.
+- O `binds.toml` substitui **todos** os atalhos padrão do Umbriel.
+- A configuração recarrega ao salvar. Para validar: `umbriel config validate`.
+
+### niri
+
+- O arquivo principal é o `config.kdl`, que inclui `aparencia.kdl`, `cores.kdl`, `binds.kdl`, `outputs.kdl`, `cursor.kdl`, `binds-private.kdl` (opcional) e `noctalia.kdl`.
+- Os atalhos ficam em `binds.kdl` (janelas, áudio, área de transferência) e no bloco `binds` do `config.kdl` (painéis da Noctalia, programas e scripts).
+- A configuração recarrega ao salvar. Para validar: `niri validate`.
+
+### Noctalia
+
+- O que você muda na interface é gravado em `~/.local/state/noctalia/settings.toml`, que é um link para o pacote `noctalia`. É normal aparecerem diffs depois de mexer nas configurações.
+- A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
+- Pela linha de comando: `noctalia msg panel-toggle launcher`, `noctalia msg config-get osd.kinds.media`, `noctalia msg config-set osd.kinds.media false`.
+
+### DMS
+
+- Os `include`s de `niri/.config/niri/dms/*.kdl` e os atalhos do DMS estão comentados no niri (procure por `[DMS]`). Para voltar a usar o DMS, reative-os no `config.kdl` e no `binds.kdl` e desative os atalhos, o `include` e o serviço da Noctalia.
+- Os arquivos de `niri/.config/niri/dms/` e o `dms/.config/dms/settings.json` são **escritos pelo próprio DMS** quando ele está em uso. Não os edite à mão.
+
+### Atalhos principais
 
 | Atalho | Ação |
 |---|---|
+| `Mod+Space` | Launcher da Noctalia |
+| `Mod+N` | Central de controle |
+| `Mod+V` | Histórico da área de transferência |
+| `Mod+Escape` | Menu de energia |
+| `Mod+Comma` | Configurações da Noctalia |
+| `Mod+Alt+L` | Bloquear a tela |
+| `Mod+Return` | Alacritty |
+| `Mod+E` | Arquivos (Luciole no Umbriel, Nautilus no niri) |
 | `Mod+B` | Menu de favoritos (`bookmarks.sh`) |
-| `Mod+E` | Nautilus |
 | `Mod+Shift+C` | Claude Code no Alacritty |
-| `Mod+Alt+H` | Mostrar/ocultar barra do DMS |
-| `Mod+Alt+O` | Overview do DMS (calendário) |
 | `Mod+Alt+D` | Menu com todos os scripts `.sh` (`dmenus`) |
 | `Mod+Alt+P` | Senhas do `pass` (`pass.sh`) |
-| `Mod+Alt+C` | Limpar histórico da área de transferência |
-| `Mod+Ctrl+Shift+C` | Central de controle do DMS |
-| `Mod+Ctrl+P` | Seletor de cores |
-| `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas recentes |
+| `Mod+O` / `Mod+Tab` | Visão geral das áreas de trabalho |
+| `Mod+Y` | Papéis de parede (só no Umbriel) |
+| `Mod+G` | Alternar o modo de layout (só no Umbriel) |
+| `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas |
 
-Os demais atalhos (workspaces, foco, colunas etc.) ficam em `niri/.config/niri/dms/binds.kdl` e são gerenciados pelo DMS. `Mod+Shift+/` mostra todos.
+`Mod+Shift+/` mostra todos os atalhos.
 
-Atalhos com dados sensíveis (senhas, IPs internos) ficam em `niri/.config/niri/binds-private.kdl`, que é incluído pelo `config.kdl` mas está no `.gitignore`. Crie esse arquivo manualmente em cada máquina com um bloco `binds { ... }`. Ele é opcional: se não existir, o niri ignora.
+Atalhos com dados sensíveis (senhas, IPs internos) ficam em `umbriel/.config/umbriel/binds-private.toml` e `niri/.config/niri/binds-private.kdl`, que estão no `.gitignore`. Os dois são opcionais: crie-os manualmente em cada máquina, com uma tabela `[keybinds]` no Umbriel e um bloco `binds { ... }` no niri.
 
 Alguns atalhos apontam para programas locais fora deste repositório (`the-music-app`, `my_clipboard_playlist`). Ajuste ou remova conforme a sua máquina.
 
@@ -129,19 +174,22 @@ Alguns atalhos apontam para programas locais fora deste repositório (`the-music
 
 | Script | Função |
 |---|---|
-| `bookmarks.sh` | Escolhe um favorito no rofi e abre no navegador (`brave-origin`) |
-| `pass.sh` | Escolhe uma senha do `pass` no `walker` e copia para a área de transferência (`pass -c`) |
-| `configs.sh` | Escolhe uma pasta de configuração no rofi e abre no nvim |
-| `pacman.sh` | Menu rofi com tarefas do pacman/yay (atualizar, limpar cache, órfãos) |
-| `watch.sh` | Abre no mpv links de YouTube/Twitch/Kick do histórico da área de transferência |
-| `dmenus` | Lista todos os `*.sh` de `~/.local/bin` no rofi e executa o escolhido |
+| `bookmarks.sh` | Escolhe um favorito no menu da Noctalia e abre no navegador (`brave-origin`) |
+| `pass.sh` | Escolhe uma senha do `pass` e copia para a área de transferência (`pass -c`) |
+| `configs.sh` | Escolhe uma pasta de configuração e abre no nvim |
+| `pacman.sh` | Menu com tarefas do pacman/yay (atualizar, limpar cache, órfãos) |
+| `watch.sh` | Abre no mpv os links de YouTube/Twitch/Kick do último texto copiado |
+| `dmenus` | Lista todos os `*.sh` de `~/.local/bin` e executa o escolhido |
+| `umbriel-layout.sh` | Alterna o modo de layout da área de trabalho atual no Umbriel |
 | `pdf-unite.sh` | Junta PDFs do diretório atual escolhidos via fzf |
 | `virtio-venus.sh <vm>` | Inicia uma VM QEMU/KVM com virtio |
 | `nitch` | Fetch de informações do sistema (binário) |
 
+Os menus usam o `noctalia dmenu`, então precisam da Noctalia rodando. O `pdf-unite.sh` usa o fzf no terminal.
+
 ### Favoritos
 
-O arquivo `bookmarks/.local/share/bookmarks` tem um favorito por linha: o **primeiro campo** é o nome exibido no rofi e o **último campo** é a URL.
+O arquivo `bookmarks/.local/share/bookmarks` tem um favorito por linha: o **primeiro campo** é o nome exibido no menu (precisa ser único) e o **último campo** é a URL.
 
 ### Aliases úteis do zsh
 
@@ -149,7 +197,7 @@ Definidos em `zsh/.config/zsh/aliases.zsh`, por exemplo `pacinstall`, `yayinstal
 
 ## NixOS (opcional)
 
-`nixos-flake/` contém uma configuração NixOS independente que usa o `dank-greeter`:
+`nixos-flake/` contém uma configuração NixOS independente com niri, DMS e `dank-greeter`:
 
 ```sh
 sudo nixos-rebuild switch --flake ./nixos-flake#nixos-btw
@@ -157,4 +205,4 @@ sudo nixos-rebuild switch --flake ./nixos-flake#nixos-btw
 
 ## Ignorados pelo git
 
-Lockfiles do Neovim, plugins do zsh e `scripts/.local/share` (ver `.gitignore`).
+Lockfiles do Neovim, plugins do zsh, `scripts/.local/share`, os atalhos privados (`binds-private.*`), cores geradas pelo DMS e o estado da Noctalia fora do `settings.toml` (ver `.gitignore`).

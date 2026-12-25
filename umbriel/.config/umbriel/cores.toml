@@ -1,0 +1,12 @@
+# Cores fixas, iguais às que o Noctalia gerou para o niri (noctalia.kdl).
+# Se o template "Umbriel" for ativado no Noctalia, o noctalia.toml gerado
+# por ele é incluído depois deste arquivo e substitui estas cores.
+
+[colors]
+accent_primary = "#C4C1F7FF"
+error = "#FFB4ABFF"
+insert_hint = "#C4C1F780"
+
+[colors.border]
+focused = "#C4C1F7FF"
+unfocused = "#131316FF"

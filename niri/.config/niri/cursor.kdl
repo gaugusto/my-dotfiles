@@ -1,0 +1,6 @@
+// Cursor (veio do dms/cursor.kdl).
+
+cursor {
+    xcursor-theme "Qogir-Manjaro-Light"
+    xcursor-size 24
+}

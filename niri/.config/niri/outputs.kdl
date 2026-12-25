@@ -1,0 +1,26 @@
+// Monitores (vieram do dms/outputs.kdl).
+
+output "DP-1" {
+    mode "3440x1440@159.962"
+    scale 1
+    position x=0 y=0
+}
+
+output "DP-2" {
+    mode "3440x1440@180.000"
+    scale 1
+    position x=3440 y=0
+}
+
+output "BOE 0x08D5 Unknown" {
+    mode "1920x1080@60.001"
+    scale 1
+    position x=3440 y=0
+}
+
+output "LG Electronics LG ULTRAWIDE 0x01010101" {
+    mode "2560x1080@74.991"
+    scale 1
+    position x=5360 y=0
+}
+

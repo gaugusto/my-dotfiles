@@ -9,7 +9,7 @@ CONFIGS=(
   "Scripts ~/.local/bin/."
 )
 
-CHOICE=$(printf '%s\n' "${CONFIGS[@]}" | dms dmenu)
+CHOICE=$(printf '%s\n' "${CONFIGS[@]}" | noctalia dmenu -p "Configs:")
 
 # Se o usuário cancelar, sai do script
 [ -z "$CHOICE" ] && exit 1

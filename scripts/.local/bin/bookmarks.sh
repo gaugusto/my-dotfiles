@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 
-exec > /dev/null 2>&1 
+exec > /dev/null 2>&1
 
 BROWSER="brave-origin"
 BOOKMARKS="$HOME/.local/share/bookmarks"
 
-# SEL="$(awk '{print $1}' "$BOOKMARKS" | rofi -i -dmenu -format d -p "Bookmarks:")"
-SEL="$(awk '{print $1}' "$BOOKMARKS" | dms dmenu --format d -p "Bookmarks:")"
-# echo $SEL
-[ -n "$SEL" ] && setsid -f "$BROWSER" "$(sed -n "$SEL"p "$BOOKMARKS" | awk '{print $NF}')"
+# O noctalia dmenu devolve o texto escolhido (não o número da linha), então a
+# URL é buscada pelo nome exato. Os nomes em $BOOKMARKS precisam ser únicos.
+SEL="$(awk 'NF {print $1}' "$BOOKMARKS" | noctalia dmenu -p "Bookmarks:")"
+[ -n "$SEL" ] || exit 0
 
+URL="$(SEL="$SEL" awk '$1 == ENVIRON["SEL"] {print $NF; exit}' "$BOOKMARKS")"
+[ -n "$URL" ] && setsid -f "$BROWSER" "$URL"

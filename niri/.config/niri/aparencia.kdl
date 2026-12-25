@@ -1,0 +1,29 @@
+// Layout e destaque do alt-tab (vieram de dms/layout.kdl, dms/colors.kdl e
+// dms/alttab.kdl). As cores das bordas ficam em cores.kdl.
+
+layout {
+    gaps 4
+
+    border {
+        width 2
+    }
+
+    focus-ring {
+        width 2
+    }
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+    tiled-state true
+    draw-border-with-background false
+}
+
+recent-windows {
+    highlight {
+        active-color   "#7dcfff"
+        urgent-color   "#f7768e"
+        corner-radius 16
+    }
+}

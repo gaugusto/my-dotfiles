@@ -11,7 +11,7 @@ CONFIGS=(
   "Remove pacman orphans - sudo pacman -Rs \$(pacman -Qdtq)"
 )
 
-CHOICE=$(printf '%s\n' "${CONFIGS[@]}" | dms dmenu -p "Escolha:")
+CHOICE=$(printf '%s\n' "${CONFIGS[@]}" | noctalia dmenu -p "Escolha:")
 
 # Se o usuário cancelar, sai do script
 [ -z "$CHOICE" ] && exit 1

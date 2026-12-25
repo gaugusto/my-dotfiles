@@ -1,0 +1,162 @@
+# Umbriel — traduzido da config do niri (~/.config/niri)
+# Recarrega ao salvar. Conferir com: umbriel config validate
+# Referência: https://docs.noctalia.dev/umbriel/
+
+[include]
+files = ["cores.toml", "binds.toml"]
+
+[include.optional]
+files = ["binds-private.toml", "noctalia.toml"]
+
+# O Noctalia sobe pelo noctalia.service (systemd), não por autostart.
+[general]
+show_cheatsheet = false
+focus_on_activate = true
+
+# === Monitores ===
+[output.DP-1]
+mode = "3440x1440@159.962"
+scale = 1.0
+position = [0, 0]
+
+[output.DP-2]
+mode = "3440x1440@180.000"
+scale = 1.0
+position = [3440, 0]
+hdr = "off"
+vrr = "fullscreen"
+
+# === Entrada ===
+[input.keyboard]
+layout = "br"
+repeat_delay = 200
+repeat_rate = 35
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+[input.cursor]
+theme = "Qogir-Manjaro-Light"
+size = 24
+
+# === Layout ===
+[layout]
+mode = "scrolling"
+gap = 4
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+center_underfull_strip = false
+
+# === Aparência ===
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 16
+
+[appearance.blur]
+radius = 3
+
+[appearance.shadow]
+enabled = false
+
+# === Animações ===
+[animation.workspaces]
+curve = "spring:0.80,523"
+
+[animation.windows_in]
+duration_ms = 150
+curve = "0.16,1.0,0.3,1.0"
+
+[animation.windows_out]
+duration_ms = 150
+curve = "0.5,1.0,0.89,1.0"
+
+[animation.windows_move]
+curve = "spring:0.75,323"
+
+[animation.windows_resize]
+curve = "spring:0.85,423"
+
+[animation.overview]
+curve = "spring:0.85,800"
+
+# === Regras de janela ===
+[[window_rule]]
+match.app_id = "^myclipboardplaylist$"
+default_scrolling_extent = 0.2
+
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]"
+corner_radius = 12
+
+[[window_rule]]
+match.app_id = ["^org[.]gnome[.]Calculator$", "^blueman-manager$", "^xdg-desktop-portal$", "^dev[.]duxlabs[.]files[.]chooser$", "zoom"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^dev[.]duxlabs[.]files$"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 800 }
+
+# Seletor de arquivos do Luciole (portal FileChooser)
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]luciole-chooser$"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 800 }
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts_[0-9]+_desktop$"
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
+
+[[window_rule]]
+match.app_id = ["^org[.]wezfurlong[.]wezterm$", "Alacritty", "zen", "com[.]mitchellh[.]ghostty", "kitty"]
+blur = true
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+
+# === Camadas do Noctalia ===
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# Escurece o monitor ativo atrás dos painéis do Noctalia (launcher, menu de energia...).
+# 0.0 = sem efeito, 1.0 = preto. O Noctalia usa as mesmas camadas para os outros painéis
+# (central de controle, área de transferência), então eles também escurecem a tela.
+[[layer_rule]]
+match.namespace = "^noctalia-(panel|attached-panel)$"
+dim_behind = 0.7

@@ -3,7 +3,8 @@ nvim/.config/nvim/nvim-pack-lock.json
 scripts/.local/share
 zsh/.config/zsh/plugins/*
 niri/.config/niri/binds-private.kdl
-dms-niri/scripts/.local/bin/claude
+umbriel/.config/umbriel/binds-private.toml
+scripts/.local/bin/claude
 herdr/.config/herdr/*
 !herdr/.config/herdr/config.toml
 herdr-app/.config/herdr-app/*
@@ -17,3 +18,7 @@ herdr-app/.config/herdr-app/layouts/.state
 alacritty/.config/alacritty/dank-theme.toml
 dms/.config/dms/firefox.css
 niri/.config/niri/dms/colors.kdl
+
+# Noctalia: só o settings.toml (o resto é histórico da área de transferência, notificações etc.)
+noctalia/.local/state/noctalia/*
+!noctalia/.local/state/noctalia/settings.toml

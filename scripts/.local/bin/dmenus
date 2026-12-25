@@ -8,8 +8,9 @@ BIN_DIR="$HOME/.local/bin/"
   exit 1
 }
 
-# Lista apenas arquivos .sh (nome do arquivo sem caminho)
-mapfile -t SCRIPTS < <(find "$BIN_DIR" -maxdepth 1 -type f -name "*.sh" -printf "%f\n" | sort)
+# Lista apenas arquivos .sh (nome do arquivo sem caminho).
+# -xtype f inclui os links criados pelo Stow, que -type f ignoraria.
+mapfile -t SCRIPTS < <(find "$BIN_DIR" -maxdepth 1 -xtype f -name "*.sh" -printf "%f\n" | sort)
 
 # Sai se não houver scripts
 [ ${#SCRIPTS[@]} -eq 0 ] && {
@@ -17,8 +18,8 @@ mapfile -t SCRIPTS < <(find "$BIN_DIR" -maxdepth 1 -type f -name "*.sh" -printf 
   exit 1
 }
 
-# Menu com rofi (modo dmenu)
-SELECTED=$(printf "%s\n" "${SCRIPTS[@]}" | dms dmenu)
+# Menu da Noctalia
+SELECTED=$(printf "%s\n" "${SCRIPTS[@]}" | noctalia dmenu -p "Scripts:")
 
 # Sai se nada foi selecionado
 [ -z "$SELECTED" ] && exit 0
