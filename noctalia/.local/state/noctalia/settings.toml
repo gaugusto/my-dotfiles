@@ -113,6 +113,8 @@ follow_focused_output = true
 media = false
 
 [shell]
+clipboard_enabled = false
+clipboard_keep_from_closed_apps = false
 telemetry_enabled = true
 
     [shell.launcher]
