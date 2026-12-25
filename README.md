@@ -46,7 +46,7 @@ Arch Linux (ou derivado) com `sudo`, e os seguintes itens instalados:
 
 - `umbriel` e/ou `niri`
 - `noctalia` (ou o DankMaterialShell, seguindo a documentação oficial do projeto)
-- `stow`, `git`, `zsh`, `neovim` (0.12 ou mais recente, por causa do `vim.pack`), `alacritty`, `rofi`, `starship`
+- `stow`, `git`, `zsh`, `neovim` (0.12 ou mais recente, por causa do `vim.pack`), `alacritty`, `starship`
 
 ### 2. Clonar o repositório
 
