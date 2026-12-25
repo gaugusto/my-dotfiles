@@ -104,7 +104,17 @@ systemctl --user daemon-reload
 systemctl --user enable noctalia.service
 ```
 
-### 6. Shell padrão
+### 6. Histórico da área de transferência
+
+O `Mod+V` abre o `cliphist-menu`, que lista o que o `cliphist` guardou. Quem grava o histórico é o `cliphist.service`, uma unidade de usuário que vem com o pacote `cliphist`. Sem ela, o menu não tem itens para mostrar:
+
+```sh
+systemctl --user enable cliphist.service
+```
+
+Ele inicia no próximo login. Para iniciar na hora, dentro de uma sessão gráfica, acrescente `--now`.
+
+### 7. Shell padrão
 
 ```sh
 chsh -s /usr/bin/zsh
@@ -112,7 +122,7 @@ chsh -s /usr/bin/zsh
 
 O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Umbriel ao fazer login no tty1; para usar o niri, troque `start-umbriel` por `niri-session -l`. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
 
-### 7. Neovim
+### 8. Neovim
 
 Abra o `nvim` uma vez. O `vim.pack` baixa os plugins sozinho.
 
