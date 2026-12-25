@@ -1,0 +1,25 @@
+#!/bin/sh
+# Histórico da área de transferência (cliphist) no dmenu da Noctalia.
+# Mostra só o texto de cada item; o texto escolhido recupera a linha com o ID.
+# Prévias repetidas ganham um sufixo " (2)", " (3)"... para não se confundirem.
+lista=$(cliphist list) || exit
+[ -n "$lista" ] || exit
+
+# Sem $escolha: imprime os rótulos. Com $escolha: imprime a linha original dela.
+rotulos() {
+    printf '%s\n' "$lista" | escolha=$1 awk '
+        function apara(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+        BEGIN { alvo = apara(ENVIRON["escolha"]) }
+        {
+            r = apara(substr($0, index($0, "\t") + 1))
+            if (n[r]++) r = r " (" n[r] ")"
+            if (alvo == "") print r
+            else if (r == alvo) { print; exit }
+        }'
+}
+
+escolha=$(rotulos "" | noctalia dmenu -p "Área de transferência") || exit
+[ -n "$escolha" ] || exit
+linha=$(rotulos "$escolha")
+[ -n "$linha" ] || exit
+printf '%s\n' "$linha" | cliphist decode | wl-copy

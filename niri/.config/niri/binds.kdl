@@ -18,7 +18,7 @@ binds {
 // [DMS]     Mod+V hotkey-overlay-title="Clipboard Manager" {
 // [DMS]         spawn "dms" "ipc" "call" "clipboard" "toggle";
 // [DMS]     }
-    Mod+V repeat=false hotkey-overlay-title="Área de transferência" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+V repeat=false hotkey-overlay-title="Área de transferência" { spawn-sh "~/.local/bin/cliphist-menu"; }
 // [DMS]     Mod+M hotkey-overlay-title="Task Manager" {
 // [DMS]         spawn "dms" "ipc" "call" "processlist" "focusOrToggle";
 // [DMS]     }
