@@ -4,6 +4,7 @@ scripts/.local/share
 zsh/.config/zsh/plugins/*
 niri/.config/niri/binds-private.kdl
 umbriel/.config/umbriel/binds-private.toml
+hyprland/.config/hypr/binds-private.lua
 scripts/.local/bin/claude
 herdr/.config/herdr/*
 !herdr/.config/herdr/config.toml

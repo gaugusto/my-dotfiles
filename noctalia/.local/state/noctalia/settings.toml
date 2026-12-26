@@ -166,7 +166,7 @@ telemetry_enabled = true
 builtin = "Tokyo-Night"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "gtk3", "gtk4", "luciole", "niri", "umbriel" ]
+    builtin_ids = [ "alacritty", "gtk3", "gtk4", "hyprland", "luciole", "niri", "umbriel" ]
 
 [wallpaper]
 directory = "/home/gaugusto/.config/backgrounds"

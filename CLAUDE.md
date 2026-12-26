@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Personal dotfiles for an Arch Linux desktop. They cover two Wayland compositors, **Umbriel** and **niri**, and two desktop shells (bar, launcher, notifications, lock screen), **Noctalia** and **DankMaterialShell (DMS)**. No build or test suite. Comments and script output are mostly in Portuguese; keep that style.
+Personal dotfiles for an Arch Linux desktop. They cover three Wayland compositors, **Umbriel**, **niri** and **Hyprland**, and two desktop shells (bar, launcher, notifications, lock screen), **Noctalia** and **DankMaterialShell (DMS)**. No build or test suite. Comments and script output are mostly in Portuguese; keep that style.
 
 ## Layout: GNU Stow packages
 
@@ -18,12 +18,13 @@ Each top-level directory is a stow package whose contents mirror `$HOME`. For ex
 
 | Piece | Role | Where it is configured |
 |---|---|---|
-| Umbriel | Current default compositor: `zsh/.config/zsh/.zprofile` runs `start-umbriel` on tty1 login | `umbriel/.config/umbriel/` |
+| Umbriel | Alternative compositor, previous default (its tty1 autostart is commented out in `.zprofile`) | `umbriel/.config/umbriel/` |
 | niri | Alternative compositor, config kept working | `niri/.config/niri/` |
-| Noctalia | Current shell under both compositors | `noctalia/.local/state/noctalia/settings.toml`, plus generated color files (see below) |
+| Hyprland | Current default compositor: `zsh/.config/zsh/.zprofile` runs `start-hyprland` on tty1 login. Lua config translated from the Umbriel one | `hyprland/.config/hypr/` |
+| Noctalia | Current shell under all three compositors | `noctalia/.local/state/noctalia/settings.toml`, plus generated color files (see below) |
 | DMS | Previous shell, disabled and not installed on the live machine. Still used by `nixos-flake/` | `dms/.config/dms/`, `niri/.config/niri/dms/` |
 
-The Umbriel config was translated from the niri one. When changing a keybind, window rule, monitor or input setting, check whether the other compositor needs the same change.
+The Umbriel config was translated from the niri one, and the Hyprland config from the Umbriel one. When changing a keybind, window rule, monitor or input setting, check whether the other compositors need the same change.
 
 ### Umbriel
 
@@ -38,12 +39,21 @@ The Umbriel config was translated from the niri one. When changing a keybind, wi
 - Binds live in two places: `binds.kdl` (window management, audio, clipboard) and the `binds` block in `config.kdl` (Noctalia panels, brightness, apps and scripts).
 - Validate with `niri validate`. The config reloads when it is saved.
 
+### Hyprland
+
+- `hyprland.lua` is the entry point (monitors, input, layout, animations, rules). It requires `cores.lua` and `binds.lua`, then the optional `binds-private.lua` and `noctalia.lua`. `funcoes.lua` implements Umbriel actions Hyprland lacks, and `binds.lua` calls it.
+- Workspace IDs are global in Hyprland: DP-1 owns 1–9 and DP-2 owns 11–19. Binds take a per-monitor index and `funcoes.lua` converts it.
+- Window and layer rule regexes must match the whole string (RE2).
+- Keep `~/.config/hypr` as a folded Stow link: `require` resolves next to the real `hyprland.lua`, so the generated `noctalia.lua` has to land in the repo directory.
+- Hyprland starts `hyprland-session.target` by itself. The drop-in in the `systemd` package adds XDG autostart to it.
+- Validate with `Hyprland --verify-config`. API stubs: `/usr/share/hypr/stubs/hl.meta.lua`. The config reloads when it is saved.
+
 ### Noctalia
 
 - The `noctalia` package holds only `settings.toml`, where the GUI and `config-set` save every change. Noctalia writes through the symlink, so expect diffs. `~/.config/noctalia/*.toml` is also read, but is currently empty.
 - Always stow it with `stow --no-folding noctalia`. The rest of `~/.local/state/noctalia` (clipboard and notification history, among others) is private and must stay out of the repo; `.gitignore` allows only `settings.toml`.
 - It is started by the `noctalia.service` user unit, which is not in this repo (README has the setup steps). Do not add it to compositor autostart.
-- Noctalia **generates** these files from its theme templates and overwrites them when the theme changes, so do not edit them by hand: `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `alacritty/.config/alacritty/themes/noctalia.toml`.
+- Noctalia **generates** these files from its theme templates and overwrites them when the theme changes, so do not edit them by hand: `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua`, `alacritty/.config/alacritty/themes/noctalia.toml`.
 - Control it with `noctalia msg <command>` (for example `noctalia msg panel-toggle launcher`). Read and change settings with `noctalia msg config-get <path>` and `noctalia msg config-set <path> <value>`. `noctalia config export full` prints the effective config, including defaults.
 
 ### DMS
@@ -55,7 +65,7 @@ The Umbriel config was translated from the niri one. When changing a keybind, wi
 
 ### Private binds
 
-`umbriel/.config/umbriel/binds-private.toml` and `niri/.config/niri/binds-private.kdl` hold sensitive binds and are gitignored. Never commit them or copy their contents into tracked files.
+`umbriel/.config/umbriel/binds-private.toml`, `niri/.config/niri/binds-private.kdl` and `hyprland/.config/hypr/binds-private.lua` hold sensitive binds and are gitignored. Never commit them or copy their contents into tracked files.
 
 ## Other notable pieces
 

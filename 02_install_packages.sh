@@ -84,6 +84,7 @@ PACKAGES=(
   geoclue
   gnome-keyring
   gvfs-mtp
+  hyprland
   luciole
   matugen
   niri
@@ -93,6 +94,7 @@ PACKAGES=(
   umbriel
   wl-clipboard
   xdg-desktop-portal-gnome
+  xdg-desktop-portal-hyprland
   xwayland-satellite
 
   # --- Aplicativos ---

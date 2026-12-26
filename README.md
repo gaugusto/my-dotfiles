@@ -1,13 +1,13 @@
 # my-dotfiles
 
-Dotfiles do meu desktop Arch Linux, com configurações para dois compositores Wayland e dois shells (barra, launcher, notificações e central de controle):
+Dotfiles do meu desktop Arch Linux, com configurações para três compositores Wayland e dois shells (barra, launcher, notificações e central de controle):
 
 | | Em uso | Alternativa |
 |---|---|---|
-| **Compositor** | [Umbriel](https://docs.noctalia.dev/umbriel/) | [niri](https://github.com/YaLTeR/niri) |
+| **Compositor** | [Hyprland](https://hypr.land) | [Umbriel](https://docs.noctalia.dev/umbriel/), [niri](https://github.com/YaLTeR/niri) |
 | **Shell** | [Noctalia](https://noctalia.dev) | [DankMaterialShell (DMS)](https://github.com/AvengeMedia/DankMaterialShell) |
 
-A Noctalia funciona nos dois compositores. O DMS está desativado na configuração atual do niri, mas os arquivos dele continuam aqui.
+A Noctalia funciona nos três compositores. O DMS está desativado na configuração atual do niri, mas os arquivos dele continuam aqui.
 
 Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/): o conteúdo dela espelha a `$HOME`. Por exemplo, `niri/.config/niri/config.kdl` vira `~/.config/niri/config.kdl`.
 
@@ -17,6 +17,7 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 |---|---|---|
 | `umbriel` | `~/.config/umbriel` | Configuração do Umbriel (monitores, atalhos, regras de janela, animações) |
 | `niri` | `~/.config/niri` | Configuração do niri (atalhos, regras de janela, animações) |
+| `hyprland` | `~/.config/hypr`, `~/.config/xdg-desktop-portal/hyprland-portals.conf` | Configuração do Hyprland em Lua, traduzida da do Umbriel |
 | `noctalia` | `~/.local/state/noctalia/settings.toml` | Configurações da Noctalia. Instalar com `--no-folding` |
 | `dms` | `~/.config/dms` | Configurações e temas do DankMaterialShell (Tokyo Night) |
 | `zsh` | `~/.zshenv`, `~/.config/zsh` | Zsh com plugins, prompt Starship, aliases, integração com fzf |
@@ -44,7 +45,7 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 
 Arch Linux (ou derivado) com `sudo`, e os seguintes itens instalados:
 
-- `umbriel` e/ou `niri`
+- `umbriel`, `niri` e/ou `hyprland` (com `xdg-desktop-portal-hyprland`)
 - `noctalia` (ou o DankMaterialShell, seguindo a documentação oficial do projeto)
 - `stow`, `git`, `zsh`, `neovim` (0.12 ou mais recente, por causa do `vim.pack`), `alacritty`, `starship`
 
@@ -73,7 +74,7 @@ Para adicionar ou remover pacotes do bootstrap, edite o array `PACKAGES` em `02_
 
 ```sh
 cd ~/my-dotfiles
-stow umbriel niri dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app
+stow umbriel niri hyprland dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app
 stow --no-folding systemd noctalia
 systemctl --user daemon-reload
 ```
@@ -94,11 +95,12 @@ Para desfazer um pacote: `stow -D <pacote>`.
 
 ### 5. Iniciar a Noctalia com a sessão
 
-A Noctalia sobe por uma unidade de usuário do systemd, que não está neste repositório. O pacote traz um modelo com as linhas `WantedBy` comentadas; ative as do niri e do Umbriel:
+A Noctalia sobe por uma unidade de usuário do systemd, que não está neste repositório. O pacote traz um modelo com as linhas `WantedBy` comentadas; ative as do niri e do Umbriel e acrescente a do Hyprland:
 
 ```sh
 mkdir -p ~/.config/systemd/user
-sed -E 's/^# (WantedBy=(niri\.service|umbriel-session\.target))$/\1/' \
+sed -E -e 's/^# (WantedBy=(niri\.service|umbriel-session\.target))$/\1/' \
+  -e '/^\[Install\]$/a WantedBy=hyprland-session.target' \
   /usr/share/noctalia/assets/noctalia.service > ~/.config/systemd/user/noctalia.service
 systemctl --user daemon-reload
 systemctl --user enable noctalia.service
@@ -120,7 +122,7 @@ Ele inicia no próximo login. Para iniciar na hora, dentro de uma sessão gráfi
 chsh -s /usr/bin/zsh
 ```
 
-O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Umbriel ao fazer login no tty1; para usar o niri, troque `start-umbriel` por `niri-session -l`. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
+O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Hyprland ao fazer login no tty1; para usar o Umbriel ou o niri, comente esse bloco e descomente o do compositor desejado. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
 
 ### 8. Neovim
 
@@ -142,10 +144,17 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 - Os atalhos ficam em `binds.kdl` (janelas, áudio, área de transferência) e no bloco `binds` do `config.kdl` (painéis da Noctalia, programas e scripts).
 - A configuração recarrega ao salvar. Para validar: `niri validate`.
 
+### Hyprland
+
+- O arquivo principal é o `hyprland.lua`, que carrega `cores.lua`, `binds.lua` e, se existirem, `binds-private.lua` e `noctalia.lua`. O `funcoes.lua` tem as ações do Umbriel que o Hyprland não traz prontas (mover a coluna inteira, abas, áreas por monitor).
+- No Hyprland os números das áreas de trabalho são globais: o DP-1 usa 1–9 e o DP-2 usa 11–19, exibidas como 1–9. Os atalhos usam o número dentro do monitor em foco.
+- Não há visão geral: `Mod+O` e `Mod+Tab` abrem o seletor de janelas da Noctalia.
+- A configuração recarrega ao salvar. Para validar: `Hyprland --verify-config`.
+
 ### Noctalia
 
 - O que você muda na interface é gravado em `~/.local/state/noctalia/settings.toml`, que é um link para o pacote `noctalia`. É normal aparecerem diffs depois de mexer nas configurações.
-- A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
+- A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
 - Pela linha de comando: `noctalia msg panel-toggle launcher`, `noctalia msg config-get osd.kinds.media`, `noctalia msg config-set osd.kinds.media false`.
 
 ### DMS
@@ -164,19 +173,19 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 | `Mod+Comma` | Configurações da Noctalia |
 | `Mod+Alt+L` | Bloquear a tela |
 | `Mod+Return` | Alacritty |
-| `Mod+E` | Arquivos (Luciole no Umbriel, Nautilus no niri) |
+| `Mod+E` | Arquivos (Luciole no Umbriel e no Hyprland, Nautilus no niri) |
 | `Mod+B` | Menu de favoritos (`bookmarks.sh`) |
 | `Mod+Shift+C` | Claude Code no Alacritty |
 | `Mod+Alt+D` | Menu com todos os scripts `.sh` (`dmenus`) |
 | `Mod+Alt+P` | Senhas do `pass` (`pass.sh`) |
 | `Mod+O` / `Mod+Tab` | Visão geral das áreas de trabalho |
-| `Mod+Y` | Papéis de parede (só no Umbriel) |
-| `Mod+G` | Alternar o modo de layout (só no Umbriel) |
+| `Mod+Y` | Papéis de parede (Umbriel e Hyprland) |
+| `Mod+G` | Alternar o modo de layout (Umbriel e Hyprland) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas |
 
 `Mod+Shift+/` mostra todos os atalhos.
 
-Atalhos com dados sensíveis (senhas, IPs internos) ficam em `umbriel/.config/umbriel/binds-private.toml` e `niri/.config/niri/binds-private.kdl`, que estão no `.gitignore`. Os dois são opcionais: crie-os manualmente em cada máquina, com uma tabela `[keybinds]` no Umbriel e um bloco `binds { ... }` no niri.
+Atalhos com dados sensíveis (senhas, IPs internos) ficam em `umbriel/.config/umbriel/binds-private.toml`, `niri/.config/niri/binds-private.kdl` e `hyprland/.config/hypr/binds-private.lua`, que estão no `.gitignore`. Os três são opcionais: crie-os manualmente em cada máquina, com uma tabela `[keybinds]` no Umbriel, um bloco `binds { ... }` no niri e chamadas `hl.bind(...)` no Hyprland.
 
 Alguns atalhos apontam para programas locais fora deste repositório (`the-music-app`, `my_clipboard_playlist`). Ajuste ou remova conforme a sua máquina.
 
@@ -191,6 +200,7 @@ Alguns atalhos apontam para programas locais fora deste repositório (`the-music
 | `watch.sh` | Abre no mpv os links de YouTube/Twitch/Kick do último texto copiado |
 | `dmenus` | Lista todos os `*.sh` de `~/.local/bin` e executa o escolhido |
 | `umbriel-layout.sh` | Alterna o modo de layout da área de trabalho atual no Umbriel |
+| `hypr-atalhos.sh` | Mostra os atalhos do Hyprland no menu da Noctalia |
 | `pdf-unite.sh` | Junta PDFs do diretório atual escolhidos via fzf |
 | `virtio-venus.sh <vm>` | Inicia uma VM QEMU/KVM com virtio |
 | `nitch` | Fetch de informações do sistema (binário) |
