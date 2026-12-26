@@ -38,8 +38,14 @@ up = [ "Up", "Ctrl+k" ]
 [location]
 address = "Campos do Jordão"
 
+[lockscreen]
+blur_intensity = 0.5999999865889549
+blurred_desktop = true
+tint_intensity = 0.4999999888241291
+transition = [ "fade" ]
+transition_duration = 500
+
 [lockscreen_widgets]
-enabled = false
 schema_version = 2
 widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@DP-2" ]
 
@@ -115,17 +121,19 @@ media = false
 [shell]
 clipboard_enabled = false
 clipboard_keep_from_closed_apps = false
+show_close_buttons = false
 telemetry_enabled = true
 
     [shell.launcher]
-    compact = true
     default_view = "pinned"
-    ignore_mouse = true
     sort_by_usage = false
 
     [shell.panel]
     session_placement = "floating"
     session_position = "center"
+
+    [shell.screen_corners]
+    enabled = true
 
     [[shell.session.actions]]
     action = "lock"
@@ -164,6 +172,8 @@ telemetry_enabled = true
 
 [theme]
 builtin = "Tokyo-Night"
+community_palette = "Tokyo Night Storm"
+source = "community"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "gtk3", "gtk4", "hyprland", "luciole", "niri", "umbriel" ]
@@ -173,13 +183,13 @@ directory = "/home/gaugusto/.config/backgrounds"
 transition = [ "fade" ]
 
     [wallpaper.default]
-    path = "/home/gaugusto/.config/backgrounds/Vice_City_16.jpg"
+    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
 
     [wallpaper.last]
-    path = "/home/gaugusto/.config/backgrounds/Vice_City_16.jpg"
+    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/gaugusto/.config/backgrounds/Vice_City_16.jpg"
+    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/gaugusto/.config/backgrounds/Vice_City_16.jpg"
+    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"

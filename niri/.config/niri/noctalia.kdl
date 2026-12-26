@@ -2,20 +2,20 @@ layout {
 
     focus-ring {
         active-color   "#7aa2f7"
-        inactive-color "#1a1b26"
+        inactive-color "#24283b"
         urgent-color   "#f7768e"
     }
 
     border {
         active-color   "#7aa2f7"
-        inactive-color "#1a1b26"
+        inactive-color "#24283b"
         urgent-color   "#f7768e"
     }
 
 
     tab-indicator {
         active-color   "#7aa2f7"
-        inactive-color "#364364"
+        inactive-color "#3d4c73"
         urgent-color   "#f7768e"
     }
 

@@ -23,7 +23,7 @@ position = [0, 0]
 mode = "3440x1440@180.000"
 scale = 1.0
 position = [3440, 0]
-hdr = "off"
+hdr = "auto"
 vrr = "fullscreen"
 
 # === Entrada ===
