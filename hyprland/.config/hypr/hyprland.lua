@@ -154,6 +154,10 @@ hl.layer_rule({
 -- Escurece o monitor ativo atrás dos painéis (launcher, menu de energia...).
 -- A intensidade fica em decoration.dim_around.
 hl.layer_rule({ match = { namespace = "noctalia-(panel|attached-panel)" }, dim_around = true })
+-- O escurecimento cobre tudo que foi desenhado antes do painel. Com ordem menor, a
+-- barra é desenhada depois dele e continua clara. A ordem só vale dentro da
+-- mesma camada: para os painéis flutuantes, depende de floating_layer = "top" no Noctalia.
+hl.layer_rule({ match = { namespace = "noctalia-bar-.+" }, order = -1 })
 
 -- === Outros arquivos ===
 require("cores")

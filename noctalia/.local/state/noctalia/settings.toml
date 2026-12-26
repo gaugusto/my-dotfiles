@@ -2,8 +2,7 @@ config_version = 20
 
 [bar.default]
 contact_shadow = true
-font_family = "JetBrainsMono NF"
-layer = "auto"
+layer = "overlay"
 
 [control_center.calendar]
 show_events_card = false
@@ -129,6 +128,7 @@ telemetry_enabled = true
     sort_by_usage = false
 
     [shell.panel]
+    floating_layer = "top"
     session_placement = "floating"
     session_position = "center"
 
@@ -173,7 +173,6 @@ telemetry_enabled = true
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "Tokyo Night Storm"
-source = "community"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "gtk3", "gtk4", "hyprland", "luciole", "niri", "umbriel" ]
