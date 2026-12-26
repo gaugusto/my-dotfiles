@@ -128,7 +128,7 @@ telemetry_enabled = true
     sort_by_usage = false
 
     [shell.panel]
-    floating_layer = "top"
+    floating_layer = "overlay"
     session_placement = "floating"
     session_position = "center"
 
