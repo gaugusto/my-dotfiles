@@ -154,9 +154,11 @@ blur_popups = true
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
-# Escurece o monitor ativo atrás dos painéis do Noctalia (launcher, menu de energia...).
-# 0.0 = sem efeito, 1.0 = preto. O Noctalia usa as mesmas camadas para os outros painéis
-# (central de controle, área de transferência), então eles também escurecem a tela.
+# Escurece o monitor ativo atrás dos painéis flutuantes do Noctalia (launcher, área de
+# transferência, menu de energia). 0.0 = sem efeito, 1.0 = preto.
+# Os painéis presos à barra (attached-panel: papel de parede, central de controle) ficam
+# de fora: usam a mesma camada da barra e a escureceriam junto.
+# Nos flutuantes, a barra escurece junto com o resto da tela.
 [[layer_rule]]
-match.namespace = "^noctalia-(panel|attached-panel)$"
+match.namespace = "^noctalia-panel$"
 dim_behind = 0.7

@@ -126,9 +126,11 @@ telemetry_enabled = true
     sort_by_usage = false
 
     [shell.panel]
+    control_center_placement = "attached"
     floating_layer = "overlay"
     session_placement = "floating"
     session_position = "center"
+    wallpaper_placement = "attached"
 
     [shell.screen_corners]
     enabled = true
