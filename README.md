@@ -4,7 +4,7 @@ Dotfiles do meu desktop Arch Linux, com configurações para três compositores 
 
 | | Em uso | Alternativa |
 |---|---|---|
-| **Compositor** | [Hyprland](https://hypr.land) | [Umbriel](https://docs.noctalia.dev/umbriel/), [niri](https://github.com/YaLTeR/niri) |
+| **Compositor** | [Umbriel](https://docs.noctalia.dev/umbriel/) | [Hyprland](https://hypr.land), [niri](https://github.com/YaLTeR/niri) |
 | **Shell** | [Noctalia](https://noctalia.dev) | [DankMaterialShell (DMS)](https://github.com/AvengeMedia/DankMaterialShell) |
 
 A Noctalia funciona nos três compositores. O DMS está desativado na configuração atual do niri, mas os arquivos dele continuam aqui.
@@ -116,7 +116,7 @@ O `Mod+V` abre o painel de área de transferência da Noctalia, que grava o pró
 chsh -s /usr/bin/zsh
 ```
 
-O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Hyprland ao fazer login no tty1; para usar o Umbriel ou o niri, comente esse bloco e descomente o do compositor desejado. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
+O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Umbriel ao fazer login no tty1; para usar o Hyprland ou o niri, comente esse bloco e descomente o do compositor desejado. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
 
 ### 8. Neovim
 
