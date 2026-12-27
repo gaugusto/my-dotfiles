@@ -85,6 +85,9 @@ source "$ZDOTDIR/aliases.zsh"
 # Custom keybindings
 source "$ZDOTDIR/bindings.zsh"
 
+# Wayland environment fix after switching compositors
+source "$ZDOTDIR/wayland.zsh"
+
 # Plugins and plugin manager
 source "$ZDOTDIR/plugins.zsh"
 
