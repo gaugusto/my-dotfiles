@@ -108,13 +108,7 @@ systemctl --user enable noctalia.service
 
 ### 6. Histórico da área de transferência
 
-O `Mod+V` abre o `cliphist-menu`, que lista o que o `cliphist` guardou. Quem grava o histórico é o `cliphist.service`, uma unidade de usuário que vem com o pacote `cliphist`. Sem ela, o menu não tem itens para mostrar:
-
-```sh
-systemctl --user enable cliphist.service
-```
-
-Ele inicia no próximo login. Para iniciar na hora, dentro de uma sessão gráfica, acrescente `--now`.
+O `Mod+V` abre o painel de área de transferência da Noctalia, que grava o próprio histórico. Ele precisa estar ativado nas configurações da Noctalia (`clipboard_enabled`, ativado por padrão).
 
 ### 7. Shell padrão
 
@@ -171,8 +165,10 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 | `Mod+V` | Histórico da área de transferência |
 | `Mod+Escape` | Menu de energia |
 | `Mod+Comma` | Configurações da Noctalia |
+| `Mod+Alt+H` | Mostrar ou esconder a barra |
 | `Mod+Alt+L` | Bloquear a tela |
-| `Mod+Return` | Alacritty |
+| `Mod+Return` | Alacritty com o herdr |
+| `Mod+Shift+Return` | Alacritty |
 | `Mod+E` | Arquivos (Luciole no Umbriel e no Hyprland, Nautilus no niri) |
 | `Mod+B` | Menu de favoritos (`bookmarks.sh`) |
 | `Mod+Shift+C` | Claude Code no Alacritty |

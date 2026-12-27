@@ -223,7 +223,9 @@ binds {
   // Noctalia (iniciado pelo noctalia.service do systemd do usuário)
   Mod+Space hotkey-overlay-title="Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
   Mod+N hotkey-overlay-title="Central de controle" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+  Mod+A hotkey-overlay-title="Calendário" { spawn "noctalia" "msg" "panel-toggle" "control-center" "calendar"; }
   Mod+Escape hotkey-overlay-title="Menu de energia" { spawn "noctalia" "msg" "panel-toggle" "session"; }
+  Mod+Alt+H repeat=false hotkey-overlay-title="Mostrar ou esconder a barra" { spawn "noctalia" "msg" "bar-toggle"; }
   Mod+Alt+L repeat=false hotkey-overlay-title="Bloquear a tela" { spawn "noctalia" "msg" "session" "lock"; }
   Mod+Comma hotkey-overlay-title="Configurações do Noctalia" { spawn "noctalia" "msg" "settings-toggle"; }
   XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }

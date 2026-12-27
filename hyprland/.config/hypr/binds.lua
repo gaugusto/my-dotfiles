@@ -18,10 +18,12 @@ end
 -- === Sistema e Noctalia ===
 bind("SUPER + Space", "Launcher", "noctalia msg panel-toggle launcher")
 bind("SUPER + N", "Central de controle", "noctalia msg panel-toggle control-center")
-bind("SUPER + V", "Área de transferência", "~/.local/bin/cliphist-menu")
+bind("SUPER + A", "Calendário", "noctalia msg panel-toggle control-center calendar")
+bind("SUPER + V", "Área de transferência", "noctalia msg panel-toggle clipboard")
 bind("SUPER + Y", "Papéis de parede", "noctalia msg panel-toggle wallpaper")
 bind("SUPER + Escape", "Menu de energia", "noctalia msg panel-toggle session")
 bind("SUPER + comma", "Configurações do Noctalia", "noctalia msg settings-toggle")
+bind("SUPER + ALT + H", "Mostrar ou esconder a barra", "noctalia msg bar-toggle")
 bind("SUPER + ALT + L", "Bloquear a tela", "noctalia msg session lock")
 -- O Hyprland não tem visão geral; o seletor de janelas do Noctalia fica no lugar
 bind("SUPER + O", "Todas as janelas", "noctalia msg window-switcher all")
@@ -34,7 +36,8 @@ bind("ALT + Tab", "Alternar janelas", "noctalia msg window-switcher hold output"
 bind("ALT + SHIFT + Tab", "Alternar janelas (inverso)", "noctalia msg window-switcher hold output reverse", REPETE)
 
 -- === Aplicativos ===
-bind("SUPER + Return", "Terminal", "alacritty")
+bind("SUPER + Return", "Terminal (herdr)", "alacritty -e ~/.local/bin/herdr")
+bind("SUPER + SHIFT + Return", "Terminal", "alacritty")
 bind("SUPER + E", "Arquivos", "luciole")
 bind("SUPER + B", "Favoritos", "~/.local/bin/bookmarks.sh")
 bind("SUPER + SHIFT + C", "Claude Code", "alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'")

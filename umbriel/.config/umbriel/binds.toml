@@ -5,10 +5,12 @@
 # === Sistema e Noctalia ===
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+N" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+V" = { action = "spawn ~/.local/bin/cliphist-menu", repeat = false }
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center calendar", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Y" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Alt+H" = { action = "spawn noctalia msg bar-toggle", repeat = false }
 "Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
@@ -20,7 +22,8 @@
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold output reverse"
 
 # === Aplicativos ===
-"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+Return" = { action = "spawn alacritty -e ~/.local/bin/herdr", repeat = false }
+"Mod+Shift+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn ~/.local/bin/bookmarks.sh", repeat = false }
 "Mod+Shift+C" = { action = "spawn alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'", repeat = false }

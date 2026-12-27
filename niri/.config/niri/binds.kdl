@@ -8,7 +8,8 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // === Application Launchers ===
-    Mod+Return hotkey-overlay-title="Open Terminal" { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title="Terminal (herdr)" { spawn-sh "alacritty -e ~/.local/bin/herdr"; }
+    Mod+Shift+Return hotkey-overlay-title="Terminal" { spawn "alacritty"; }
 // [DMS]     Mod+Space hotkey-overlay-title="Application Launcher" {
 // [DMS]         spawn "dms" "ipc" "call" "spotlight" "toggle";
 // [DMS]     }
@@ -18,7 +19,7 @@ binds {
 // [DMS]     Mod+V hotkey-overlay-title="Clipboard Manager" {
 // [DMS]         spawn "dms" "ipc" "call" "clipboard" "toggle";
 // [DMS]     }
-    Mod+V repeat=false hotkey-overlay-title="Área de transferência" { spawn-sh "~/.local/bin/cliphist-menu"; }
+    Mod+V repeat=false hotkey-overlay-title="Área de transferência" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
 // [DMS]     Mod+M hotkey-overlay-title="Task Manager" {
 // [DMS]         spawn "dms" "ipc" "call" "processlist" "focusOrToggle";
 // [DMS]     }

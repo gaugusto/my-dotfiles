@@ -118,8 +118,6 @@ follow_focused_output = true
 media = false
 
 [shell]
-clipboard_enabled = false
-clipboard_keep_from_closed_apps = false
 show_close_buttons = false
 telemetry_enabled = true
 
@@ -182,13 +180,16 @@ directory = "/home/gaugusto/.config/backgrounds"
 transition = [ "fade" ]
 
     [wallpaper.default]
-    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
+    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
 
     [wallpaper.last]
-    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
+    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
+    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/gaugusto/.config/backgrounds/wallhaven-vqwwgl.png"
+    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
+
+[widget.clock]
+format = "{:%A, %d de %B de %Y, %Hh%Mmin}"
