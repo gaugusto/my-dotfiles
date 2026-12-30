@@ -198,7 +198,8 @@ telemetry_enabled = true
 
 [theme]
 builtin = "Catppuccin"
-community_palette = "Tokyo Night Storm"
+custom_palette = "Aurora-Violeta"
+source = "custom"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "gtk3", "gtk4", "hyprland", "luciole", "niri", "umbriel" ]

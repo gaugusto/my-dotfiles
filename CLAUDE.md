@@ -50,7 +50,8 @@ The Umbriel config was translated from the niri one, and the Hyprland config fro
 
 ### Noctalia
 
-- The `noctalia` package holds only `settings.toml`, where the GUI and `config-set` save every change. Noctalia writes through the symlink, so expect diffs. `~/.config/noctalia/*.toml` is also read, but is currently empty.
+- The `noctalia` package holds `settings.toml`, where the GUI and `config-set` save every change, and the custom palettes. Noctalia writes `settings.toml` through the symlink, so expect diffs. `~/.config/noctalia/*.toml` is also read, but there are none.
+- Custom palettes are `noctalia/.config/noctalia/palettes/*.json` (format `version: 2`; the `base` key groups a family in the picker). The Aurora and Orquidea families are dark only, and within a family only `primary`, `secondary` and `tertiary` differ. After adding a file, run `stow --no-folding noctalia`; switch with `noctalia msg color-scheme-set custom <file name without .json>`.
 - Always stow it with `stow --no-folding noctalia`. The rest of `~/.local/state/noctalia` (clipboard and notification history, among others) is private and must stay out of the repo; `.gitignore` allows only `settings.toml`.
 - It is started by the `noctalia.service` user unit, which is not in this repo (README has the setup steps). Do not add it to compositor autostart.
 - Noctalia **generates** these files from its theme templates and overwrites them when the theme changes, so do not edit them by hand: `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua`, `alacritty/.config/alacritty/themes/noctalia.toml`.

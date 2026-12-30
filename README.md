@@ -18,7 +18,7 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 | `umbriel` | `~/.config/umbriel` | Configuração do Umbriel (monitores, atalhos, regras de janela, animações) |
 | `niri` | `~/.config/niri` | Configuração do niri (atalhos, regras de janela, animações) |
 | `hyprland` | `~/.config/hypr`, `~/.config/xdg-desktop-portal/hyprland-portals.conf` | Configuração do Hyprland em Lua, traduzida da do Umbriel |
-| `noctalia` | `~/.local/state/noctalia/settings.toml` | Configurações da Noctalia. Instalar com `--no-folding` |
+| `noctalia` | `~/.local/state/noctalia/settings.toml`, `~/.config/noctalia/palettes` | Configurações e paletas de cores da Noctalia. Instalar com `--no-folding` |
 | `dms` | `~/.config/dms` | Configurações e temas do DankMaterialShell (Tokyo Night) |
 | `zsh` | `~/.zshenv`, `~/.config/zsh` | Zsh com plugins, prompt Starship, aliases, integração com fzf |
 | `nvim` | `~/.config/nvim` | Neovim com `vim.pack` nativo, Telescope, Lualine, LSP (lua_ls, pyright) |
@@ -81,7 +81,7 @@ systemctl --user daemon-reload
 
 O pacote `systemd` já traz o link em `graphical-session.target.wants/`, então o timer fica habilitado só com o Stow. Use `--no-folding` para que outras unidades habilitadas na máquina não sejam gravadas dentro do repositório. Não use `systemctl --user disable`/`reenable` nessas unidades: o systemd apaga os links do Stow. Para desligar o lembrete, use `systemctl --user stop lembrete-agua.timer` (até o próximo login) ou `stow -D systemd` (de vez).
 
-O pacote `noctalia` também precisa de `--no-folding`: a pasta `~/.local/state/noctalia` guarda o histórico da área de transferência e das notificações, que não pode ir para o repositório. Só o `settings.toml` é versionado.
+O pacote `noctalia` também precisa de `--no-folding`: a pasta `~/.local/state/noctalia` guarda o histórico da área de transferência e das notificações, que não pode ir para o repositório. Dessa pasta, só o `settings.toml` é versionado.
 
 Se já existirem arquivos no destino, o Stow vai abortar. Faça backup e remova os arquivos antes, ou use `stow --adopt <pacote>` (isso move os arquivos existentes para dentro do repositório; confira com `git diff` depois).
 
@@ -148,6 +148,7 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 ### Noctalia
 
 - O que você muda na interface é gravado em `~/.local/state/noctalia/settings.toml`, que é um link para o pacote `noctalia`. É normal aparecerem diffs depois de mexer nas configurações.
+- As paletas próprias (famílias Aurora e Orquidea, só no modo escuro) ficam em `noctalia/.config/noctalia/palettes/`. Para ativar uma: `noctalia msg color-scheme-set custom Aurora`. Para incluir uma nova, crie o JSON nessa pasta e rode `stow --no-folding noctalia`.
 - A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
 - Pela linha de comando: `noctalia msg panel-toggle launcher`, `noctalia msg config-get osd.kinds.media`, `noctalia msg config-set osd.kinds.media false`.
 
