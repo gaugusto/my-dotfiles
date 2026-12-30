@@ -189,6 +189,29 @@ function M.mover_area(passo)
     end
 end
 
+-- Muda o número de uma área e o nome exibido (o número dentro do monitor)
+local function renumerar(area, id)
+    faz(d.workspace.change_id({ workspace = area, id = id }))
+    faz(d.workspace.rename({ workspace = area, name = tostring(id - base({ id = id })) }))
+end
+
+-- Leva a coluna para uma área nova, logo abaixo (1) ou acima (-1) da atual.
+-- As áreas seguintes descem uma posição, até o primeiro número livre.
+function M.coluna_para_area_nova(lado)
+    return function()
+        local area, ativa = hl.get_active_workspace(), hl.get_active_window()
+        if not area or not area.id or area.id < 1 or not ativa then return end
+        local c = coluna(ativa)
+        if area.windows <= (c and #c.windows or 1) then return end -- já está sozinha
+        local alvo, ultimo = lado > 0 and area.id + 1 or area.id, base(area) + 9
+        local livre = alvo
+        while livre <= ultimo and hl.get_workspace(livre) do livre = livre + 1 end
+        if livre > ultimo then return end
+        for id = livre - 1, alvo, -1 do renumerar(hl.get_workspace(id), id + 1) end
+        levar_coluna(alvo)
+    end
+end
+
 -- === Tamanhos e layout ===
 
 local function altura_util()

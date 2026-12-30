@@ -28,6 +28,8 @@ bind("SUPER + ALT + L", "Bloquear a tela", "noctalia msg session lock")
 -- O Hyprland não tem visão geral; o seletor de janelas do Noctalia fica no lugar
 bind("SUPER + O", "Todas as janelas", "noctalia msg window-switcher all")
 bind("SUPER + Tab", "Todas as janelas", "noctalia msg window-switcher all")
+-- Tocar só no Super: age ao soltar, se nada mais foi pressionado
+bind("SUPER + SUPER_L", "Todas as janelas", "noctalia msg window-switcher all", { release = true })
 bind("SUPER + SHIFT + slash", "Lista de atalhos", "~/.local/bin/hypr-atalhos.sh")
 bind("SUPER + SHIFT + E", "Sair do Hyprland", d.exit())
 bind("SUPER + SHIFT + P", "Desligar os monitores", f.desligar_monitores)
@@ -60,6 +62,7 @@ end
 
 -- === Janelas ===
 bind("SUPER + Q", "Fechar a janela", d.window.close())
+bind("ALT + F4", "Fechar a janela", d.window.close())
 bind("SUPER + F", "Maximizar", d.window.fullscreen({ mode = "maximized" }))
 bind("SUPER + SHIFT + F", "Tela cheia", d.window.fullscreen({ mode = "fullscreen" }))
 bind("SUPER + SHIFT + T", "Janela flutuante", d.window.float({ action = "toggle" }))
@@ -107,6 +110,8 @@ for _, t in ipairs({ { "Page_Down", "U", "down", 1, "próxima" }, { "Page_Up", "
         bind("SUPER + CTRL + " .. tecla, "Coluna para a área " .. nome, f.coluna_para_area_vizinha(passo), REPETE)
     end
 end
+bind("SUPER + CTRL + SHIFT + Page_Down", "Coluna para uma área nova abaixo", f.coluna_para_area_nova(1))
+bind("SUPER + CTRL + SHIFT + Page_Up", "Coluna para uma área nova acima", f.coluna_para_area_nova(-1))
 for i = 1, 9 do
     bind("SUPER + " .. i, "Área " .. i, f.area(i))
     bind("SUPER + SHIFT + " .. i, "Coluna para a área " .. i, f.coluna_para_area(i))

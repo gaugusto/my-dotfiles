@@ -142,7 +142,7 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 
 - O arquivo principal é o `hyprland.lua`, que carrega `cores.lua`, `binds.lua` e, se existirem, `binds-private.lua` e `noctalia.lua`. O `funcoes.lua` tem as ações do Umbriel que o Hyprland não traz prontas (mover a coluna inteira, abas, áreas por monitor).
 - No Hyprland os números das áreas de trabalho são globais: o DP-1 usa 1–9 e o DP-2 usa 11–19, exibidas como 1–9. Os atalhos usam o número dentro do monitor em foco.
-- Não há visão geral: `Mod+O` e `Mod+Tab` abrem o seletor de janelas da Noctalia.
+- Não há visão geral: `Mod` sozinho, `Mod+O` e `Mod+Tab` abrem o seletor de janelas da Noctalia.
 - A configuração recarrega ao salvar. Para validar: `Hyprland --verify-config`.
 
 ### Noctalia
@@ -174,7 +174,9 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 | `Mod+Shift+C` | Claude Code no Alacritty |
 | `Mod+Alt+D` | Menu com todos os scripts `.sh` (`dmenus`) |
 | `Mod+Alt+P` | Senhas do `pass` (`pass.sh`) |
-| `Mod+O` / `Mod+Tab` | Visão geral das áreas de trabalho |
+| `Mod` sozinho / `Mod+O` / `Mod+Tab` | Visão geral das áreas de trabalho |
+| `Mod+Q` / `Alt+F4` | Fechar a janela |
+| `Mod+Ctrl+Shift+PageDown` / `PageUp` | Coluna para uma área de trabalho nova, abaixo ou acima |
 | `Mod+Y` | Papéis de parede (Umbriel e Hyprland) |
 | `Mod+G` | Alternar o modo de layout (Umbriel e Hyprland) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas |
@@ -196,6 +198,7 @@ Alguns atalhos apontam para programas locais fora deste repositório (`the-music
 | `watch.sh` | Abre no mpv os links de YouTube/Twitch/Kick do último texto copiado |
 | `dmenus` | Lista todos os `*.sh` de `~/.local/bin` e executa o escolhido |
 | `umbriel-layout.sh` | Alterna o modo de layout da área de trabalho atual no Umbriel |
+| `umbriel-novo-workspace.sh` | Move a coluna para uma área de trabalho nova no Umbriel (`abaixo` ou `acima`) |
 | `hypr-atalhos.sh` | Mostra os atalhos do Hyprland no menu da Noctalia |
 | `pdf-unite.sh` | Junta PDFs do diretório atual escolhidos via fzf |
 | `virtio-venus.sh <vm>` | Inicia uma VM QEMU/KVM com virtio |

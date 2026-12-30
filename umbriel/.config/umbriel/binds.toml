@@ -14,6 +14,8 @@
 "Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+# Tocar só no Super: age ao soltar, se nada mais foi pressionado
+"Mod" = "overview-toggle"
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Shift+E" = { action = "session-quit", repeat = false }
 "Mod+Shift+P" = { action = "dpms-off", repeat = false }
@@ -44,6 +46,7 @@
 
 # === Janelas ===
 "Mod+Q" = { action = "window-close", repeat = false }
+"Alt+F4" = { action = "window-close", repeat = false }
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
@@ -104,6 +107,9 @@
 "Mod+Shift+U" = "workspace-move-down"
 "Mod+Shift+Page_Up" = "workspace-move-up"
 "Mod+Shift+I" = "workspace-move-up"
+# Separa a coluna em um workspace novo, abaixo ou acima
+"Mod+Ctrl+Shift+Page_Down" = { action = "spawn ~/.local/bin/umbriel-novo-workspace.sh abaixo", repeat = false }
+"Mod+Ctrl+Shift+Page_Up" = { action = "spawn ~/.local/bin/umbriel-novo-workspace.sh acima", repeat = false }
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
