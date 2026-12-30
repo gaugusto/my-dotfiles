@@ -162,6 +162,9 @@ window-rule {
     match app-id=r#"^dev\.duxlabs\.files\.chooser$"#
     // match app-id=r#"^org\.gnome\.Nautilus$"#
     open-floating true
+    // A calculadora pede para abrir maximizada se foi fechada assim, e o niri
+    // coloca janela maximizada no layout, ignorando o open-floating
+    open-maximized-to-edges false
 }
 
 window-rule {
