@@ -18,9 +18,9 @@ Each top-level directory is a stow package whose contents mirror `$HOME`. For ex
 
 | Piece | Role | Where it is configured |
 |---|---|---|
-| Umbriel | Current default compositor: `zsh/.config/zsh/.zprofile` runs `start-umbriel` on tty1 login | `umbriel/.config/umbriel/` |
+| Umbriel | Current default compositor: first option (Enter) in the menu that `zsh/.config/zsh/.zprofile` shows on tty1 login | `umbriel/.config/umbriel/` |
 | niri | Alternative compositor, config kept working | `niri/.config/niri/` |
-| Hyprland | Alternative compositor, previous default (its tty1 autostart is commented out in `.zprofile`). Lua config translated from the Umbriel one | `hyprland/.config/hypr/` |
+| Hyprland | Alternative compositor, previous default. Lua config translated from the Umbriel one | `hyprland/.config/hypr/` |
 | Noctalia | Current shell under all three compositors | `noctalia/.local/state/noctalia/settings.toml`, plus generated color files (see below) |
 | DMS | Previous shell, disabled and not installed on the live machine. Still used by `nixos-flake/` | `dms/.config/dms/`, `niri/.config/niri/dms/` |
 

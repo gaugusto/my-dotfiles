@@ -116,7 +116,7 @@ O `Mod+V` abre o painel de área de transferência da Noctalia, que grava o pró
 chsh -s /usr/bin/zsh
 ```
 
-O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. O `.zprofile` inicia o Umbriel ao fazer login no tty1; para usar o Hyprland ou o niri, comente esse bloco e descomente o do compositor desejado. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
+O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. Ao fazer login no tty1, o `.zprofile` mostra um menu para escolher o compositor: `1` ou Enter para o Umbriel, `2` para o niri, `3` para o Hyprland e `0` para ficar no terminal. Só aparecem os que estão instalados; para mudar o padrão, troque a ordem da lista no arquivo. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
 
 ### 8. Neovim
 
