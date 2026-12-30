@@ -206,6 +206,11 @@ window-rule {
     open-floating true
 }
 
+// VRR só com janela em tela cheia (niri 26.12+); depende do on-demand em outputs.kdl
+window-rule {
+    variable-refresh-rate "fullscreen-only"
+}
+
 debug {
     honor-xdg-activation-with-invalid-serial
 }

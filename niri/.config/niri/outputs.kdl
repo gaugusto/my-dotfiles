@@ -8,6 +8,7 @@ output "DP-1" {
 
 output "DP-2" {
     mode "3440x1440@180.000"
+    variable-refresh-rate on-demand=true
     scale 1
     position x=3440 y=0
 }
