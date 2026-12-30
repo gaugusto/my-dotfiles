@@ -1,0 +1,105 @@
+// niri para o compositor-bench.sh — efeitos ligados
+// Os três compositores usam as mesmas medidas. Ao mudar algo aqui, mude nos outros.
+
+output "DP-1" {
+    mode "3440x1440@159.962"
+    scale 1
+    position x=0 y=0
+}
+
+output "DP-2" {
+    mode "3440x1440@180.000"
+    scale 1
+    position x=3440 y=0
+    focus-at-startup
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "br"
+        }
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+// Interrompe o teste
+binds {
+    Mod+Shift+E { quit skip-confirmation=true; }
+}
+
+// === Efeitos ===
+layout {
+    gaps 8
+    background-color "#1a1b26"
+    center-focused-column "never"
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        off
+    }
+    border {
+        on
+        width 2
+    }
+    shadow {
+        on
+        softness 20
+        offset x=0 y=4
+    }
+}
+
+blur {
+    passes 2
+    offset 5
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="^bench-"
+    background-effect {
+        blur true
+    }
+}
+
+animations {
+    workspace-switch {
+        duration-ms 250
+        curve "cubic-bezier" 0.16 1.0 0.3 1.0
+    }
+    window-open {
+        duration-ms 250
+        curve "cubic-bezier" 0.16 1.0 0.3 1.0
+    }
+    window-close {
+        duration-ms 250
+        curve "cubic-bezier" 0.16 1.0 0.3 1.0
+    }
+    horizontal-view-movement {
+        duration-ms 250
+        curve "cubic-bezier" 0.16 1.0 0.3 1.0
+    }
+    window-movement {
+        duration-ms 250
+        curve "cubic-bezier" 0.16 1.0 0.3 1.0
+    }
+    window-resize {
+        duration-ms 250
+        curve "cubic-bezier" 0.16 1.0 0.3 1.0
+    }
+}

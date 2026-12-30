@@ -1,0 +1,71 @@
+// niri para o compositor-bench.sh — efeitos desligados
+// Os três compositores usam as mesmas medidas. Ao mudar algo aqui, mude nos outros.
+
+output "DP-1" {
+    mode "3440x1440@159.962"
+    scale 1
+    position x=0 y=0
+}
+
+output "DP-2" {
+    mode "3440x1440@180.000"
+    scale 1
+    position x=3440 y=0
+    focus-at-startup
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "br"
+        }
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+// Interrompe o teste
+binds {
+    Mod+Shift+E { quit skip-confirmation=true; }
+}
+
+// === Efeitos ===
+layout {
+    gaps 8
+    background-color "#1a1b26"
+    center-focused-column "never"
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        off
+    }
+    border {
+        on
+        width 2
+    }
+    shadow {
+        off
+    }
+}
+
+blur {
+    off
+}
+
+window-rule {
+    geometry-corner-radius 0
+    draw-border-with-background false
+}
+
+animations {
+    off
+}

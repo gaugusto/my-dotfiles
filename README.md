@@ -74,7 +74,7 @@ Para adicionar ou remover pacotes do bootstrap, edite o array `PACKAGES` em `02_
 
 ```sh
 cd ~/my-dotfiles
-stow umbriel niri hyprland dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app
+stow umbriel niri hyprland dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app compositor-bench
 stow --no-folding systemd noctalia
 systemctl --user daemon-reload
 ```
@@ -199,12 +199,25 @@ Alguns atalhos apontam para programas locais fora deste repositório (`the-music
 | `dmenus` | Lista todos os `*.sh` de `~/.local/bin` e executa o escolhido |
 | `umbriel-layout.sh` | Alterna o modo de layout da área de trabalho atual no Umbriel |
 | `umbriel-novo-workspace.sh` | Move a coluna para uma área de trabalho nova no Umbriel (`abaixo` ou `acima`) |
+| `compositor-bench.sh` | Compara o consumo dos três compositores; roda no tty (veja abaixo) |
 | `hypr-atalhos.sh` | Mostra os atalhos do Hyprland no menu da Noctalia |
 | `pdf-unite.sh` | Junta PDFs do diretório atual escolhidos via fzf |
 | `virtio-venus.sh <vm>` | Inicia uma VM QEMU/KVM com virtio |
 | `nitch` | Fetch de informações do sistema (binário) |
 
 Os menus usam o `noctalia dmenu`, então precisam da Noctalia rodando. O `pdf-unite.sh` usa o fzf no terminal.
+
+### Comparar os compositores
+
+O `compositor-bench.sh` abre o Umbriel, o niri e o Hyprland, um por vez, executa o mesmo roteiro (parado, abrir e fechar janelas, trocar de workspace, vídeo) e mede CPU, memória, VRAM e GPU. Saia da sessão gráfica e rode em outro tty (`Ctrl+Alt+F2`):
+
+```sh
+compositor-bench.sh --rapido     # confere se tudo funciona (cerca de 6 min)
+compositor-bench.sh              # 3 rodadas, cerca de 1 h
+compositor-bench.sh resumo | less
+```
+
+As configurações ficam em `~/.config/compositor-bench`: uma com e uma sem efeitos para cada compositor, com as mesmas medidas. Os resultados vão para `~/.local/state/compositor-bench`. `Mod+Shift+E` interrompe.
 
 ### Favoritos
 

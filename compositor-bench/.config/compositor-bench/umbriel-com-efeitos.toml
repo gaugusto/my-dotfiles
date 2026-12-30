@@ -1,0 +1,68 @@
+# Umbriel para o compositor-bench.sh — efeitos ligados
+# Os três compositores usam as mesmas medidas. Ao mudar algo aqui, mude nos outros.
+
+[general]
+show_cheatsheet = false
+
+[output.DP-1]
+mode = "3440x1440@159.962"
+scale = 1.0
+position = [0, 0]
+vrr = "disabled"
+hdr = "off"
+
+[output.DP-2]
+mode = "3440x1440@180.000"
+scale = 1.0
+position = [3440, 0]
+vrr = "disabled"
+hdr = "off"
+focus_at_startup = true
+
+[input.keyboard]
+layout = "br"
+
+[input.focus]
+follows_mouse = "off"
+
+[colors]
+background = "#1a1b26ff"
+
+[layout]
+mode = "scrolling"
+gap = 8
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+center_underfull_strip = false
+
+# === Efeitos ===
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 12
+
+[appearance.blur]
+enabled = true
+passes = 2
+radius = 5
+
+[appearance.shadow]
+enabled = true
+softness = 20
+offset_x = 0
+offset_y = 4
+
+[animation]
+enabled = true
+duration_ms = 250
+curve = "0.16,1.0,0.3,1.0"
+
+[[window_rule]]
+match.app_id = "^bench-"
+blur = true
+
+# Interrompe o teste
+[keybinds]
+"Mod+Shift+E" = { action = "session-quit skip-confirmation", repeat = false }
