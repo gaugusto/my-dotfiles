@@ -1,8 +1,34 @@
 config_version = 20
 
 [bar.default]
+center = [ "group:g1" ]
 contact_shadow = true
+end = [
+    "sysmon",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "control-center",
+    "session"
+]
 layer = "overlay"
+start = [ "launcher", "wallpaper", "workspaces", "media" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "clock" ]
+    opacity = 1.0
+    padding = 6.0
 
 [control_center.calendar]
 show_events_card = false
@@ -182,16 +208,23 @@ directory = "/home/gaugusto/.config/backgrounds"
 transition = [ "fade" ]
 
     [wallpaper.default]
-    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
+    path = "/home/gaugusto/.config/backgrounds/od_revan.png"
 
     [wallpaper.last]
-    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
+    path = "/home/gaugusto/.config/backgrounds/od_revan.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
+    path = "/home/gaugusto/.config/backgrounds/od_revan.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/gaugusto/.config/backgrounds/dunes2.png"
+    path = "/home/gaugusto/.config/backgrounds/od_revan.png"
 
 [widget.clock]
 format = "{:%A, %d de %B de %Y, %Hh%Mmin}"
+
+[widget.session]
+anchor = true
+show_tooltip = false
+
+[widget.sysmon]
+visualization = "none"
