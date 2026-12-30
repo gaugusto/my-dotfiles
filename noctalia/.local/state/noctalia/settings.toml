@@ -197,7 +197,7 @@ telemetry_enabled = true
     variant = "destructive"
 
 [theme]
-builtin = "Tokyo-Night"
+builtin = "Catppuccin"
 community_palette = "Tokyo Night Storm"
 
     [theme.templates]
