@@ -198,7 +198,7 @@ telemetry_enabled = true
 
 [theme]
 builtin = "Catppuccin"
-custom_palette = "Aurora-Violeta"
+custom_palette = "Artico-Jeans"
 source = "custom"
 
     [theme.templates]
