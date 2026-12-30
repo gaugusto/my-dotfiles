@@ -24,11 +24,11 @@
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold output reverse"
 
 # === Aplicativos ===
-"Mod+Return" = { action = "spawn alacritty -e ~/.local/bin/herdr", repeat = false }
-"Mod+Shift+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn ~/.local/bin/bookmarks.sh", repeat = false }
-"Mod+Shift+C" = { action = "spawn alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'", repeat = false }
+"Mod+Shift+C" = { action = "spawn ~/.local/bin/herdr-app", repeat = false }
 "Mod+Alt+D" = { action = "spawn ~/.local/bin/dmenus", repeat = false }
 "Mod+Alt+M" = { action = "spawn ~/Documentos/the-music-app/build/the-music-app", repeat = false }
 "Mod+Alt+Y" = { action = "spawn ~/.cargo/bin/my_clipboard_playlist", repeat = false }

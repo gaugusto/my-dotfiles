@@ -167,11 +167,11 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 | `Mod+Comma` | Configurações da Noctalia |
 | `Mod+Alt+H` | Mostrar ou esconder a barra |
 | `Mod+Alt+L` | Bloquear a tela |
-| `Mod+Return` | Alacritty com o herdr |
-| `Mod+Shift+Return` | Alacritty |
+| `Mod+Return` | Alacritty |
+| `Mod+Shift+Return` | Claude Code no Alacritty |
 | `Mod+E` | Arquivos (Luciole no Umbriel e no Hyprland, Nautilus no niri) |
 | `Mod+B` | Menu de favoritos (`bookmarks.sh`) |
-| `Mod+Shift+C` | Claude Code no Alacritty |
+| `Mod+Shift+C` | herdr-app |
 | `Mod+Alt+D` | Menu com todos os scripts `.sh` (`dmenus`) |
 | `Mod+Alt+P` | Senhas do `pass` (`pass.sh`) |
 | `Mod` sozinho / `Mod+O` / `Mod+Tab` | Visão geral das áreas de trabalho |

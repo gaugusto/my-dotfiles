@@ -249,8 +249,8 @@ binds {
     spawn "nautilus" "--new-window";
   }
 
-  Mod+Shift+C hotkey-overlay-title="Claude code" {
-    spawn-sh "alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'";
+  Mod+Shift+C hotkey-overlay-title="Herdr" {
+    spawn "~/.local/bin/herdr-app";
   }
 
 // [DMS]   Mod+Alt+H hotkey-overlay-title="Hide bar" {

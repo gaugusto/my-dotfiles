@@ -38,11 +38,11 @@ bind("ALT + Tab", "Alternar janelas", "noctalia msg window-switcher hold output"
 bind("ALT + SHIFT + Tab", "Alternar janelas (inverso)", "noctalia msg window-switcher hold output reverse", REPETE)
 
 -- === Aplicativos ===
-bind("SUPER + Return", "Terminal (herdr)", "alacritty -e ~/.local/bin/herdr")
-bind("SUPER + SHIFT + Return", "Terminal", "alacritty")
+bind("SUPER + Return", "Terminal", "alacritty")
+bind("SUPER + SHIFT + Return", "Claude Code", "alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'")
 bind("SUPER + E", "Arquivos", "luciole")
 bind("SUPER + B", "Favoritos", "~/.local/bin/bookmarks.sh")
-bind("SUPER + SHIFT + C", "Claude Code", "alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'")
+bind("SUPER + SHIFT + C", "Herdr", "~/.local/bin/herdr-app")
 bind("SUPER + ALT + D", "Menu de scripts", "~/.local/bin/dmenus")
 bind("SUPER + ALT + M", "The Music App", "~/Documentos/the-music-app/build/the-music-app")
 bind("SUPER + ALT + Y", "My Clipboard Playlist", "~/.cargo/bin/my_clipboard_playlist")
