@@ -155,7 +155,7 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 ### Noctalia
 
 - O que você muda na interface é gravado em `~/.local/state/noctalia/settings.toml`, que é um link para o pacote `noctalia`. É normal aparecerem diffs depois de mexer nas configurações.
-- As paletas próprias (famílias Aurora, Orquidea, Pitaya e Artico, só no modo escuro) ficam em `noctalia/.config/noctalia/palettes/`. Para ativar uma: `noctalia msg color-scheme-set custom Aurora`. Para incluir uma nova, crie o JSON nessa pasta e rode `stow --no-folding noctalia`.
+- As paletas próprias (famílias Aurora, Orquidea e Artico, só no modo escuro) ficam em `noctalia/.config/noctalia/palettes/`. Para ativar uma: `noctalia msg color-scheme-set custom Aurora`. Para incluir uma nova, crie o JSON nessa pasta e rode `stow --no-folding noctalia`.
 - A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua`, `mango/.config/mango/noctalia.conf` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
 - Pela linha de comando: `noctalia msg panel-toggle launcher`, `noctalia msg config-get osd.kinds.media`, `noctalia msg config-set osd.kinds.media false`.
 
