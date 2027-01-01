@@ -1,0 +1,184 @@
+# Atalhos do Mango (traduzidos de ~/.config/umbriel/binds.toml)
+# Sufixos: norepeat = não repete com a tecla presa; lock = vale com a tela bloqueada.
+
+[bind.default.norepeat]
+# === Sistema e Noctalia ===
+"SUPER+space" = "spawn,noctalia msg panel-toggle launcher"
+"SUPER+n" = "spawn,noctalia msg panel-toggle control-center"
+"SUPER+a" = "spawn,noctalia msg panel-toggle control-center calendar"
+"SUPER+v" = "spawn,noctalia msg panel-toggle clipboard"
+"SUPER+y" = "spawn,noctalia msg panel-toggle wallpaper"
+"SUPER+Escape" = "spawn,noctalia msg panel-toggle session"
+"SUPER+comma" = "spawn,noctalia msg settings-toggle"
+"SUPER+ALT+h" = "spawn,noctalia msg bar-toggle"
+"SUPER+ALT+l" = "spawn,noctalia msg session lock"
+"SUPER+o" = "toggleworkspaceoverview,scroll_occupied"
+"SUPER+Tab" = "toggleworkspaceoverview,scroll_occupied"
+"SUPER+SHIFT+e" = "quit"
+
+# === Aplicativos ===
+"SUPER+Return" = "spawn,alacritty"
+"SUPER+SHIFT+Return" = "spawn,alacritty -e zsh -c 'cd ~/Claude && claude; exec zsh'"
+"SUPER+e" = "spawn,luciole"
+"SUPER+SHIFT+c" = "spawn,~/.local/bin/herdr-app"
+"SUPER+ALT+m" = "spawn,~/Documentos/the-music-app/build/the-music-app"
+"SUPER+ALT+y" = "spawn,~/.cargo/bin/my_clipboard_playlist"
+"SUPER+b" = "spawn,~/.local/bin/bookmarks.sh"
+"SUPER+ALT+d" = "spawn,~/.local/bin/dmenus"
+"SUPER+ALT+p" = "spawn,~/.local/bin/pass.sh"
+
+# === Janelas ===
+"SUPER+q" = "killclient"
+"ALT+F4" = "killclient"
+"SUPER+f" = "togglemaximizescreen"
+"SUPER+SHIFT+f" = "togglefullscreen"
+"SUPER+SHIFT+t" = "togglefloating"
+"SUPER+g" = "switch_layout"
+# No lugar da coluna em abas: junta a janela à da esquerda, separa e troca de aba
+"SUPER+w" = "groupjoin,left"
+"SUPER+CTRL+w" = "groupleave"
+"SUPER+CTRL+Tab" = "groupfocus,next"
+
+# === Capturas de tela (pelo Noctalia) ===
+"Print" = "spawn,noctalia msg screenshot-region --save-to-file --copy-to-clipboard"
+"CTRL+Print" = "spawn,noctalia msg screenshot-fullscreen --save-to-file --copy-to-clipboard"
+"ALT+Print" = "spawn,noctalia msg screenshot-window --save-to-file --copy-to-clipboard"
+"XF86Launch1" = "spawn,noctalia msg screenshot-region --save-to-file --copy-to-clipboard"
+"CTRL+XF86Launch1" = "spawn,noctalia msg screenshot-fullscreen --save-to-file --copy-to-clipboard"
+"ALT+XF86Launch1" = "spawn,noctalia msg screenshot-window --save-to-file --copy-to-clipboard"
+
+# Separa a janela em uma área nova, abaixo ou acima
+"SUPER+CTRL+SHIFT+Page_Down" = "spawn,~/.local/bin/mango-novo-workspace.sh abaixo"
+"SUPER+CTRL+SHIFT+Page_Up" = "spawn,~/.local/bin/mango-novo-workspace.sh acima"
+
+# Pelo caractere digitado (sym). Nas outras seções o Mango associa todas as teclas que
+# geram o símbolo, e no ABNT2 [ ] / também saem de AltGr com 8, 9 e Q.
+[bind.default.sym.norepeat]
+"SUPER+bracketleft" = "scroller_stack,left"
+"SUPER+bracketright" = "scroller_stack,right"
+"SUPER+SHIFT+question" = "spawn,~/.local/bin/mango-atalhos.sh"
+
+# Tocar só no Super: age ao soltar, se nada mais foi pressionado
+[bind.default.release]
+"SUPER+Super_L" = "toggleworkspaceoverview,scroll_occupied"
+
+# Desliga os monitores. Ao contrário do Umbriel, mexer no mouse não religa:
+# aperte o mesmo atalho de novo.
+[bind.default.norepeat.lock.conflict]
+"SUPER+SHIFT+p" = ["sleep_toggle_monitor,DP-1", "sleep_toggle_monitor,DP-2"]
+
+# === Áudio e brilho ===
+[bind.default.lock]
+"XF86AudioRaiseVolume" = "spawn,wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 3%+"
+"XF86AudioLowerVolume" = "spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 3%-"
+"XF86MonBrightnessUp" = "spawn,noctalia msg brightness-up"
+"XF86MonBrightnessDown" = "spawn,noctalia msg brightness-down"
+"SUPER+F12" = "spawn,noctalia msg brightness-up"
+"SUPER+F11" = "spawn,noctalia msg brightness-down"
+
+[bind.default.lock.norepeat]
+"XF86AudioMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"XF86AudioMicMute" = "spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+
+[bind.default]
+"ALT+Tab" = "spawn,noctalia msg window-switcher hold output"
+"ALT+SHIFT+Tab" = "spawn,noctalia msg window-switcher hold output reverse"
+
+# === Foco ===
+"SUPER+Left" = "focusdir,left"
+"SUPER+Down" = "focusdir,down"
+"SUPER+Up" = "focusdir,up"
+"SUPER+Right" = "focusdir,right"
+"SUPER+h" = "focusdir,left"
+"SUPER+j" = "focusdir,down"
+"SUPER+k" = "focusdir,up"
+"SUPER+l" = "focusdir,right"
+
+# === Mover janelas ===
+"SUPER+SHIFT+Left" = "exchange_client,left"
+"SUPER+SHIFT+Down" = "exchange_client,down"
+"SUPER+SHIFT+Up" = "exchange_client,up"
+"SUPER+SHIFT+Right" = "exchange_client,right"
+"SUPER+SHIFT+h" = "exchange_client,left"
+"SUPER+SHIFT+j" = "exchange_client,down"
+"SUPER+SHIFT+k" = "exchange_client,up"
+"SUPER+SHIFT+l" = "exchange_client,right"
+
+# === Monitores ===
+"SUPER+CTRL+Left" = "focusmon,left"
+"SUPER+CTRL+Right" = "focusmon,right"
+"SUPER+CTRL+h" = "focusmon,left"
+"SUPER+CTRL+j" = "focusmon,down"
+"SUPER+CTRL+k" = "focusmon,up"
+"SUPER+CTRL+l" = "focusmon,right"
+"SUPER+SHIFT+CTRL+Left" = "tagmon,left"
+"SUPER+SHIFT+CTRL+Down" = "tagmon,down"
+"SUPER+SHIFT+CTRL+Up" = "tagmon,up"
+"SUPER+SHIFT+CTRL+Right" = "tagmon,right"
+"SUPER+SHIFT+CTRL+h" = "tagmon,left"
+"SUPER+SHIFT+CTRL+j" = "tagmon,down"
+"SUPER+SHIFT+CTRL+k" = "tagmon,up"
+"SUPER+SHIFT+CTRL+l" = "tagmon,right"
+
+# === Áreas de trabalho ===
+"SUPER+Page_Down" = "viewtoright,0"
+"SUPER+u" = "viewtoright,0"
+"SUPER+Page_Up" = "viewtoleft,0"
+"SUPER+i" = "viewtoleft,0"
+"SUPER+CTRL+Down" = "tagtoright,0"
+"SUPER+CTRL+u" = "tagtoright,0"
+"SUPER+CTRL+Up" = "tagtoleft,0"
+"SUPER+CTRL+i" = "tagtoleft,0"
+"SUPER+1" = "view,1,0"
+"SUPER+2" = "view,2,0"
+"SUPER+3" = "view,3,0"
+"SUPER+4" = "view,4,0"
+"SUPER+5" = "view,5,0"
+"SUPER+6" = "view,6,0"
+"SUPER+7" = "view,7,0"
+"SUPER+8" = "view,8,0"
+"SUPER+9" = "view,9,0"
+"SUPER+SHIFT+1" = "tag,1,0"
+"SUPER+SHIFT+2" = "tag,2,0"
+"SUPER+SHIFT+3" = "tag,3,0"
+"SUPER+SHIFT+4" = "tag,4,0"
+"SUPER+SHIFT+5" = "tag,5,0"
+"SUPER+SHIFT+6" = "tag,6,0"
+"SUPER+SHIFT+7" = "tag,7,0"
+"SUPER+SHIFT+8" = "tag,8,0"
+"SUPER+SHIFT+9" = "tag,9,0"
+
+# === Colunas e tamanhos ===
+"SUPER+period" = "scroller_stack,right"
+"SUPER+r" = "switch_proportion_preset"
+"SUPER+c" = "centerwin"
+# 10% de 3440x1440: o Mango só aceita pixels
+"SUPER+minus" = "resizewin,-344,+0"
+"SUPER+equal" = "resizewin,+344,+0"
+# Na janela de baixo da pilha o efeito é invertido: o que se move é a divisão
+"SUPER+SHIFT+minus" = "resizewin,+0,-144"
+"SUPER+SHIFT+equal" = "resizewin,+0,+144"
+
+# Sem equivalente no Mango: Mod+Shift+V (foco entre flutuantes e lado a lado),
+# Mod+Home/End e Mod+Ctrl+Home/End (primeira e última coluna), Mod+Shift+R (alturas
+# predefinidas), Mod+Shift+PageUp/PageDown/U/I (reordenar áreas) e Mod+Alt+Escape
+# (alternar o bloqueio de atalhos).
+
+# === Mouse ===
+[mousebind.default]
+"SUPER+btn_left" = "moveresize,curmove"
+"SUPER+btn_right" = "moveresize,curresize"
+
+[axisbind.default]
+"SUPER+DOWN" = "viewtoright,0"
+"SUPER+UP" = "viewtoleft,0"
+"SUPER+CTRL+DOWN" = "tagtoright,0"
+"SUPER+CTRL+UP" = "tagtoleft,0"
+"SUPER+RIGHT" = "focusdir,right"
+"SUPER+LEFT" = "focusdir,left"
+"SUPER+CTRL+RIGHT" = "exchange_client,right"
+"SUPER+CTRL+LEFT" = "exchange_client,left"
+"SUPER+SHIFT+DOWN" = "focusdir,right"
+"SUPER+SHIFT+UP" = "focusdir,left"
+"SUPER+CTRL+SHIFT+DOWN" = "exchange_client,right"
+"SUPER+CTRL+SHIFT+UP" = "exchange_client,left"

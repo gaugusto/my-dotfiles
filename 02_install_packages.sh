@@ -86,6 +86,7 @@ PACKAGES=(
   gvfs-mtp
   hyprland
   luciole
+  mangowm
   matugen
   niri
   noctalia
@@ -95,6 +96,7 @@ PACKAGES=(
   wl-clipboard
   xdg-desktop-portal-gnome
   xdg-desktop-portal-hyprland
+  xdg-desktop-portal-wlr
   xwayland-satellite
 
   # --- Aplicativos ---

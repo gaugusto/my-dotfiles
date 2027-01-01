@@ -8,6 +8,7 @@ if [[ -o interactive && -z $WAYLAND_DISPLAY && -z $DISPLAY && $XDG_VTNR -eq 1 ]]
       # Sem -l, o niri-session reabre um shell de login
       "niri:niri-session -l"
       "Hyprland:start-hyprland"
+      "Mango:mango"
     )
     local -a nomes comandos
     local opcao tecla

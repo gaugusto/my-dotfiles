@@ -1,13 +1,13 @@
 # my-dotfiles
 
-Dotfiles do meu desktop Arch Linux, com configurações para três compositores Wayland e dois shells (barra, launcher, notificações e central de controle):
+Dotfiles do meu desktop Arch Linux, com configurações para quatro compositores Wayland e dois shells (barra, launcher, notificações e central de controle):
 
 | | Em uso | Alternativa |
 |---|---|---|
-| **Compositor** | [Umbriel](https://docs.noctalia.dev/umbriel/) | [Hyprland](https://hypr.land), [niri](https://github.com/YaLTeR/niri) |
+| **Compositor** | [Umbriel](https://docs.noctalia.dev/umbriel/) | [Hyprland](https://hypr.land), [niri](https://github.com/YaLTeR/niri), [Mango](https://mangowm.github.io) |
 | **Shell** | [Noctalia](https://noctalia.dev) | [DankMaterialShell (DMS)](https://github.com/AvengeMedia/DankMaterialShell) |
 
-A Noctalia funciona nos três compositores. O DMS está desativado na configuração atual do niri, mas os arquivos dele continuam aqui.
+A Noctalia funciona nos quatro compositores. O DMS está desativado na configuração atual do niri, mas os arquivos dele continuam aqui.
 
 Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/): o conteúdo dela espelha a `$HOME`. Por exemplo, `niri/.config/niri/config.kdl` vira `~/.config/niri/config.kdl`.
 
@@ -18,6 +18,7 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 | `umbriel` | `~/.config/umbriel` | Configuração do Umbriel (monitores, atalhos, regras de janela, animações) |
 | `niri` | `~/.config/niri` | Configuração do niri (atalhos, regras de janela, animações) |
 | `hyprland` | `~/.config/hypr`, `~/.config/xdg-desktop-portal/hyprland-portals.conf` | Configuração do Hyprland em Lua, traduzida da do Umbriel |
+| `mango` | `~/.config/mango`, `~/.config/xdg-desktop-portal/mango-portals.conf` | Configuração do Mango em TOML, traduzida da do Umbriel |
 | `noctalia` | `~/.local/state/noctalia/settings.toml`, `~/.config/noctalia/palettes` | Configurações e paletas de cores da Noctalia. Instalar com `--no-folding` |
 | `dms` | `~/.config/dms` | Configurações e temas do DankMaterialShell (Tokyo Night) |
 | `zsh` | `~/.zshenv`, `~/.config/zsh` | Zsh com plugins, prompt Starship, aliases, integração com fzf |
@@ -45,7 +46,7 @@ Cada pasta da raiz é um pacote do [GNU Stow](https://www.gnu.org/software/stow/
 
 Arch Linux (ou derivado) com `sudo`, e os seguintes itens instalados:
 
-- `umbriel`, `niri` e/ou `hyprland` (com `xdg-desktop-portal-hyprland`)
+- `umbriel`, `niri`, `hyprland` (com `xdg-desktop-portal-hyprland`) e/ou `mangowm` (com `xdg-desktop-portal-wlr`)
 - `noctalia` (ou o DankMaterialShell, seguindo a documentação oficial do projeto)
 - `stow`, `git`, `zsh`, `neovim` (0.12 ou mais recente, por causa do `vim.pack`), `alacritty`, `starship`
 
@@ -74,7 +75,7 @@ Para adicionar ou remover pacotes do bootstrap, edite o array `PACKAGES` em `02_
 
 ```sh
 cd ~/my-dotfiles
-stow umbriel niri hyprland dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app compositor-bench
+stow umbriel niri hyprland mango dms zsh vim nvim alacritty rofi scripts bookmarks backgrounds mpv git chromium brave-origin fontconfig gamemode herdr herdr-app compositor-bench
 stow --no-folding systemd noctalia
 systemctl --user daemon-reload
 ```
@@ -95,11 +96,11 @@ Para desfazer um pacote: `stow -D <pacote>`.
 
 ### 5. Iniciar a Noctalia com a sessão
 
-A Noctalia sobe por uma unidade de usuário do systemd, que não está neste repositório. O pacote traz um modelo com as linhas `WantedBy` comentadas; ative as do niri e do Umbriel e acrescente a do Hyprland:
+A Noctalia sobe por uma unidade de usuário do systemd, que não está neste repositório. O pacote traz um modelo com as linhas `WantedBy` comentadas; ative as do niri, do Umbriel e do Mango e acrescente a do Hyprland:
 
 ```sh
 mkdir -p ~/.config/systemd/user
-sed -E -e 's/^# (WantedBy=(niri\.service|umbriel-session\.target))$/\1/' \
+sed -E -e 's/^# (WantedBy=(niri\.service|umbriel-session\.target|mango-session\.target))$/\1/' \
   -e '/^\[Install\]$/a WantedBy=hyprland-session.target' \
   /usr/share/noctalia/assets/noctalia.service > ~/.config/systemd/user/noctalia.service
 systemctl --user daemon-reload
@@ -116,7 +117,7 @@ O `Mod+V` abre o painel de área de transferência da Noctalia, que grava o pró
 chsh -s /usr/bin/zsh
 ```
 
-O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. Ao fazer login no tty1, o `.zprofile` mostra um menu para escolher o compositor: `1` ou Enter para o Umbriel, `2` para o niri, `3` para o Hyprland e `0` para ficar no terminal. Só aparecem os que estão instalados; para mudar o padrão, troque a ordem da lista no arquivo. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
+O `~/.zshenv` define `ZDOTDIR=~/.config/zsh`. Ao fazer login no tty1, o `.zprofile` mostra um menu para escolher o compositor: `1` ou Enter para o Umbriel, `2` para o niri, `3` para o Hyprland, `4` para o Mango e `0` para ficar no terminal. Só aparecem os que estão instalados; para mudar o padrão, troque a ordem da lista no arquivo. Na primeira execução, os plugins do zsh (autosuggestions, history-substring-search, zsh-vi-mode, fast-syntax-highlighting) são clonados automaticamente em `~/.config/zsh/plugins/`. Para atualizá-los depois, rode `zplugin-update`.
 
 ### 8. Neovim
 
@@ -145,11 +146,17 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 - Não há visão geral: `Mod` sozinho, `Mod+O` e `Mod+Tab` abrem o seletor de janelas da Noctalia.
 - A configuração recarrega ao salvar. Para validar: `Hyprland --verify-config`.
 
+### Mango
+
+- O arquivo de entrada é o `config.conf`, que carrega o `config.toml` (a configuração em si) e o `noctalia.conf` (cores). O `config.toml` inclui o `binds.toml` e, se existir, o `binds-private.toml`. O `config.conf` existe porque o modelo de cores da Noctalia só reconhece esse nome.
+- As áreas de trabalho são 9 fixas por monitor (tags).
+- A configuração recarrega ao salvar. Para validar: `mango -p`.
+
 ### Noctalia
 
 - O que você muda na interface é gravado em `~/.local/state/noctalia/settings.toml`, que é um link para o pacote `noctalia`. É normal aparecerem diffs depois de mexer nas configurações.
 - As paletas próprias (famílias Aurora, Orquidea, Pitaya e Artico, só no modo escuro) ficam em `noctalia/.config/noctalia/palettes/`. Para ativar uma: `noctalia msg color-scheme-set custom Aurora`. Para incluir uma nova, crie o JSON nessa pasta e rode `stow --no-folding noctalia`.
-- A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
+- A Noctalia **gera** os arquivos de cores `umbriel/.config/umbriel/noctalia.toml`, `niri/.config/niri/noctalia.kdl`, `hyprland/.config/hypr/noctalia.lua`, `mango/.config/mango/noctalia.conf` e `alacritty/.config/alacritty/themes/noctalia.toml`. Edições manuais neles são sobrescritas.
 - Pela linha de comando: `noctalia msg panel-toggle launcher`, `noctalia msg config-get osd.kinds.media`, `noctalia msg config-set osd.kinds.media false`.
 
 ### DMS
@@ -179,12 +186,12 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 | `Mod+Q` / `Alt+F4` | Fechar a janela |
 | `Mod+Ctrl+Shift+PageDown` / `PageUp` | Coluna para uma área de trabalho nova, abaixo ou acima |
 | `Mod+Y` | Papéis de parede |
-| `Mod+G` | Alternar o modo de layout (Umbriel e Hyprland) |
+| `Mod+G` | Alternar o modo de layout (Umbriel, Hyprland e Mango) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas |
 
 `Mod+Shift+/` mostra todos os atalhos.
 
-Atalhos com dados sensíveis (senhas, IPs internos) ficam em `umbriel/.config/umbriel/binds-private.toml`, `niri/.config/niri/binds-private.kdl` e `hyprland/.config/hypr/binds-private.lua`, que estão no `.gitignore`. Os três são opcionais: crie-os manualmente em cada máquina, com uma tabela `[keybinds]` no Umbriel, um bloco `binds { ... }` no niri e chamadas `hl.bind(...)` no Hyprland.
+Atalhos com dados sensíveis (senhas, IPs internos) ficam em `umbriel/.config/umbriel/binds-private.toml`, `niri/.config/niri/binds-private.kdl`, `hyprland/.config/hypr/binds-private.lua` e `mango/.config/mango/binds-private.toml`, que estão no `.gitignore`. Os quatro são opcionais: crie-os manualmente em cada máquina, com uma tabela `[keybinds]` no Umbriel, um bloco `binds { ... }` no niri, chamadas `hl.bind(...)` no Hyprland e uma tabela `[bind.default]` no Mango.
 
 Alguns atalhos apontam para programas locais fora deste repositório (`the-music-app`, `my_clipboard_playlist`). Ajuste ou remova conforme a sua máquina.
 
@@ -200,7 +207,9 @@ Alguns atalhos apontam para programas locais fora deste repositório (`the-music
 | `dmenus` | Lista todos os `*.sh` de `~/.local/bin` e executa o escolhido |
 | `umbriel-layout.sh` | Alterna o modo de layout da área de trabalho atual no Umbriel |
 | `umbriel-novo-workspace.sh` | Move a coluna para uma área de trabalho nova no Umbriel (`abaixo` ou `acima`) |
+| `mango-novo-workspace.sh` | Move a janela para uma área de trabalho nova no Mango (`abaixo` ou `acima`) |
 | `compositor-bench.sh` | Compara o consumo dos três compositores; roda no tty (veja abaixo) |
+| `mango-atalhos.sh` | Mostra os atalhos do Mango no menu da Noctalia |
 | `hypr-atalhos.sh` | Mostra os atalhos do Hyprland no menu da Noctalia |
 | `pdf-unite.sh` | Junta PDFs do diretório atual escolhidos via fzf |
 | `virtio-venus.sh <vm>` | Inicia uma VM QEMU/KVM com virtio |

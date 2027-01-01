@@ -21,7 +21,8 @@ _corrige_wayland() {
   _wayland_socket_existe "${atual[WAYLAND_DISPLAY]}" || return
 
   for nome in WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP \
-    UMBRIEL_SOCKET NIRI_SOCKET HYPRLAND_INSTANCE_SIGNATURE; do
+    UMBRIEL_SOCKET NIRI_SOCKET HYPRLAND_INSTANCE_SIGNATURE \
+    MANGO_INSTANCE_SIGNATURE; do
     if [[ -n ${atual[$nome]} ]]; then
       export "$nome=${atual[$nome]}"
     else

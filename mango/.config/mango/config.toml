@@ -1,0 +1,164 @@
+# Mango — traduzido da config do Umbriel (~/.config/umbriel)
+# Carregado pelo config.conf. Recarrega ao salvar. Conferir com: mango -p
+# Referência: https://mangowm.github.io e /etc/mango/config.toml
+#
+# O Noctalia sobe pelo noctalia.service (systemd), não por exec_once.
+# O Mango chama as áreas de trabalho de tags: são 9 fixas em cada monitor.
+
+# === Ambiente ===
+# O Umbriel roda como serviço do systemd e herda o ~/.config/environment.d;
+# o Mango sai direto do shell de login, então as variáveis são repetidas aqui.
+[env]
+"XDG_SESSION_TYPE" = "wayland" # no tty vale "tty", e o Mango não corrige
+"LIBVA_DRIVER_NAME" = "nvidia"
+"QT_QPA_PLATFORMTHEME" = "qt6ct"
+
+[global]
+# === Entrada ===
+xkb_rules_layout = "br"
+repeat_delay = 200
+repeat_rate = 35
+numlock_on = 1
+tap_to_click = 1
+trackpad_natural_scrolling = 1
+
+sloppy_focus = 1
+edge_scroller_pointer_focus = 0 # passar o mouse não rola a faixa
+warp_cursor = 0
+focus_on_activate = 1
+axis_bind_apply_timeout = 150
+
+cursor_theme = "Qogir-Manjaro-Light"
+cursor_size = 24
+
+# === Layout ===
+# O modo inicial (scroller) fica na tag_rule, no fim do arquivo
+circle_layout = ["scroller", "dwindle", "tile"]
+gap_inner_horizontal = 4
+gap_inner_vertical = 4
+gap_outer_horizontal = 4
+gap_outer_vertical = 4
+scroller_structs = 4 # margem lateral da faixa
+scroller_default_proportion = 0.5
+scroller_proportion_preset = [0.33333, 0.5, 0.66667]
+scroller_focus_center = 0
+scroller_prefer_center = 0
+drag_tile_to_tile = 1
+
+# Na borda da tela o foco para, em vez de pular para o outro monitor
+focus_cross_monitor = 0
+exchange_cross_monitor = 0
+
+# === Aparência ===
+border_px = 2
+border_radius = 16
+shadows = 0
+blur = 1
+# Sem desfoque nos painéis do Noctalia: o Mango não tem o blur_ignore_alpha do Umbriel
+# e desfocaria também a sombra, deixando um halo em volta.
+blur_layer = 0
+blur_optimized = 1
+blur_params_radius = 3
+blur_params_num_passes = 2
+
+# === Animações ===
+# O Mango não tem molas: as do Umbriel viraram curvas de duração parecida
+animations = 1
+animation_type_open = "zoom"
+animation_type_close = "zoom"
+zoom_initial_ratio = 0.8
+zoom_end_ratio = 0.8
+tag_animation_direction = 0 # vertical
+animation_duration_open = 150
+animation_duration_close = 150
+animation_duration_move = 300
+animation_duration_tag = 300
+animation_curve_open = [0.16, 1.0, 0.3, 1.0]
+animation_curve_close = [0.5, 1.0, 0.89, 1.0]
+animation_curve_move = [0.22, 1.0, 0.36, 1.0]
+animation_curve_tag = [0.22, 1.0, 0.36, 1.0]
+
+# === Outros arquivos ===
+source = ["./binds.toml"]
+source_optional = ["./binds-private.toml"]
+
+# === Monitores ===
+# HDR não está disponível nesta versão do Mango (precisa do renderizador Vulkan)
+[[rule.monitor_rule]]
+name = "^DP-1$"
+width = 3440
+height = 1440
+refresh = 159.962
+x = 0
+y = 0
+scale = 1
+vrr = 0
+primary = 1
+
+[[rule.monitor_rule]]
+name = "^DP-2$"
+width = 3440
+height = 1440
+refresh = 180.0
+x = 3440
+y = 0
+scale = 1
+vrr = 0
+
+# === Áreas de trabalho ===
+[[rule.tag_rule]]
+id = "*"
+layout_name = "scroller"
+
+# === Regras de janela ===
+# VRR só em tela cheia é por janela, não por monitor: fica restrito aos jogos
+[[rule.window_rule]]
+app_id = "^(steam_app_.*|gamescope)$"
+vrr_only_fullscreen = 1
+
+[[rule.window_rule]]
+app_id = "^myclipboardplaylist$"
+scroller_proportion = 0.2
+
+[[rule.window_rule]]
+app_id = "^org[.]gnome[.]Calculator$|^blueman-manager$|^xdg-desktop-portal$|^dev[.]duxlabs[.]files[.]chooser$|zoom"
+is_floating = 1
+
+[[rule.window_rule]]
+app_id = "^dev[.]duxlabs[.]files$"
+is_floating = 1
+width = 1200
+height = 800
+
+# Seletor de arquivos do Luciole (portal FileChooser)
+[[rule.window_rule]]
+app_id = "^dev[.]noctalia[.]luciole-chooser$"
+is_floating = 1
+width = 1200
+height = 800
+
+[[rule.window_rule]]
+app_id = "^dev[.]noctalia[.]Noctalia$"
+is_floating = 1
+width = 1080
+height = 920
+
+# Avisos do Steam no canto inferior direito, sem roubar o foco
+[[rule.window_rule]]
+app_id = "^steam$"
+title = "^notificationtoasts_[0-9]+_desktop$"
+is_floating = 1
+is_open_silent = 1
+offset_x = 100
+offset_y = 100
+
+[[rule.window_rule]]
+app_id = "firefox$"
+title = "^Picture-in-Picture$"
+is_floating = 1
+
+# === Camadas do Noctalia ===
+# O Noctalia já anima as próprias camadas
+[[rule.layer_rule]]
+layer_name = "^noctalia-"
+no_animation = 1
