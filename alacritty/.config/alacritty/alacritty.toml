@@ -1,13 +1,13 @@
 [general]
 import = [
-  "~/.config/alacritty/dank-theme.toml",
+  # "~/.config/alacritty/dank-theme.toml",
   "~/.config/alacritty/themes/noctalia.toml"
 ]
 
 [window]
 decorations = "None"
 padding = { x = 12, y = 12 }
-opacity = 0.9
+opacity = 0.88
 
 [scrolling]
 history = 3023
