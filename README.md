@@ -210,6 +210,7 @@ Alguns atalhos apontam para programas locais fora deste repositório (`the-music
 | `mango-novo-workspace.sh` | Move a janela para uma área de trabalho nova no Mango (`abaixo` ou `acima`) |
 | `compositor-bench.sh` | Compara o consumo dos três compositores; roda no tty (veja abaixo) |
 | `mango-atalhos.sh` | Mostra os atalhos do Mango no menu da Noctalia |
+| `niri-atalhos.sh` | Mostra os atalhos do niri no menu da Noctalia |
 | `hypr-atalhos.sh` | Mostra os atalhos do Hyprland no menu da Noctalia |
 | `pdf-unite.sh` | Junta PDFs do diretório atual escolhidos via fzf |
 | `virtio-venus.sh <vm>` | Inicia uma VM QEMU/KVM com virtio |

@@ -9,7 +9,7 @@ binds {
     Mod {
         release { toggle-overview; }
     }
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Shift+Slash repeat=false hotkey-overlay-title="Lista de atalhos" { spawn "~/.local/bin/niri-atalhos.sh"; }
 
     // === Application Launchers ===
     Mod+Return hotkey-overlay-title="Terminal" { spawn "alacritty"; }
