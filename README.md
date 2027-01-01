@@ -178,7 +178,7 @@ Como os links do Stow apontam para o repositório, qualquer alteração em `~/.c
 | `Mod` sozinho / `Mod+O` / `Mod+Tab` | Visão geral das áreas de trabalho |
 | `Mod+Q` / `Alt+F4` | Fechar a janela |
 | `Mod+Ctrl+Shift+PageDown` / `PageUp` | Coluna para uma área de trabalho nova, abaixo ou acima |
-| `Mod+Y` | Papéis de parede (Umbriel e Hyprland) |
+| `Mod+Y` | Papéis de parede |
 | `Mod+G` | Alternar o modo de layout (Umbriel e Hyprland) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas |
 
