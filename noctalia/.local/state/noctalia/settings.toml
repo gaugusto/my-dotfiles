@@ -1,8 +1,7 @@
 config_version = 20
 
 [bar.default]
-center = [ "group:g1" ]
-contact_shadow = true
+background_opacity = 0.8999999798834324
 end = [
     "sysmon",
     "tray",
@@ -16,19 +15,10 @@ end = [
     "control-center",
     "session"
 ]
-layer = "overlay"
+margin_edge = 5
+margin_ends = "20%"
 start = [ "launcher", "wallpaper", "workspaces", "media" ]
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g1"
-    members = [ "clock" ]
-    opacity = 1.0
-    padding = 6.0
+thickness = 40
 
 [control_center.calendar]
 show_events_card = false
@@ -144,6 +134,8 @@ follow_focused_output = true
 media = false
 
 [shell]
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
 show_close_buttons = false
 telemetry_enabled = true
 
@@ -154,47 +146,49 @@ telemetry_enabled = true
     [shell.panel]
     control_center_placement = "attached"
     floating_layer = "overlay"
-    session_placement = "floating"
-    session_position = "center"
+    launcher_placement = "attached"
     wallpaper_placement = "attached"
 
     [shell.screen_corners]
     enabled = true
 
-    [[shell.session.actions]]
-    action = "lock"
-    countdown_seconds = 1.0
-    enabled = true
-    shortcut = "b"
-    variant = "default"
+    [shell.session]
+    grid_columns = 1
 
-    [[shell.session.actions]]
-    action = "logout"
-    countdown_seconds = 0.0
-    enabled = true
-    shortcut = "l"
-    variant = "default"
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 2.0
+        enabled = true
+        shortcut = "b"
+        variant = "default"
 
-    [[shell.session.actions]]
-    action = "lock_and_suspend"
-    countdown_seconds = 0.0
-    enabled = true
-    shortcut = "s"
-    variant = "default"
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 2.0
+        enabled = true
+        shortcut = "l"
+        variant = "default"
 
-    [[shell.session.actions]]
-    action = "reboot"
-    countdown_seconds = 0.0
-    enabled = true
-    shortcut = "r"
-    variant = "default"
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 2.0
+        enabled = true
+        shortcut = "s"
+        variant = "default"
 
-    [[shell.session.actions]]
-    action = "shutdown"
-    countdown_seconds = 0.0
-    enabled = true
-    shortcut = "p"
-    variant = "destructive"
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 2.0
+        enabled = true
+        shortcut = "r"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 2.0
+        enabled = true
+        shortcut = "p"
+        variant = "destructive"
 
 [theme]
 builtin = "Catppuccin"
